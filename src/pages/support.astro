@@ -1,0 +1,112 @@
+---
+import AppIcon from '../components/AppIcon.astro';
+import Faq from '../components/Faq.astro';
+import Glyph from '../components/Glyph.astro';
+import { apps } from '../data/apps';
+import { site } from '../data/site';
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Support" description={`Help with ${apps.map((app) => app.name).join(' and ')}, and how to reach us.`}>
+  <section class="section">
+    <div class="wrap center head">
+      <h1 class="display" data-reveal>Support</h1>
+      <p class="lede" data-reveal style="--delay: 0.08s">Answers to common questions, and a real person when you need one.</p>
+    </div>
+
+    <div class="wrap contact" data-reveal style="--delay: 0.14s">
+      <a class="card" href={`mailto:${site.supportEmail}`}>
+        <span class="icon"><Glyph name="mail" /></span>
+        <span>
+          <strong>Email us</strong>
+          <span>{site.supportEmail}</span>
+        </span>
+      </a>
+      <a class="card" href="/privacy">
+        <span class="icon"><Glyph name="lock" /></span>
+        <span>
+          <strong>Privacy</strong>
+          <span>We collect nothing. Here’s exactly what that means.</span>
+        </span>
+      </a>
+    </div>
+  </section>
+
+  {
+    apps.map((app) => (
+      <section class="section alt" id={app.slug}>
+        <div class="wrap">
+          <header class="app" data-reveal>
+            <AppIcon app={app} size={64} />
+            <h2 class="headline">{app.name}</h2>
+            <a href={`/${app.slug}`}>About {app.name} ›</a>
+          </header>
+          <div data-reveal>
+            <Faq questions={app.faq} />
+          </div>
+        </div>
+      </section>
+    ))
+  }
+</Base>
+
+<style>
+  .head {
+    display: grid;
+    gap: 16px;
+    justify-items: center;
+  }
+
+  .contact {
+    margin-top: clamp(48px, 6vw, 72px);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+    max-width: 780px;
+  }
+
+  .card {
+    display: flex;
+    gap: 18px;
+    align-items: center;
+    padding: 26px 28px;
+    border-radius: var(--radius);
+    background: var(--bg-alt);
+    color: var(--text);
+    transition: transform 0.4s var(--ease);
+  }
+
+  .card:hover {
+    text-decoration: none;
+    transform: scale(1.02);
+  }
+
+  .card strong {
+    display: block;
+    font-size: 19px;
+    font-weight: 600;
+  }
+
+  .card span span {
+    color: var(--text-2);
+    font-size: 15px;
+  }
+
+  .icon {
+    font-size: 30px;
+    color: var(--link);
+    display: grid;
+  }
+
+  .app {
+    display: grid;
+    justify-items: center;
+    gap: 12px;
+    text-align: center;
+    margin-bottom: 48px;
+  }
+
+  .app h2 {
+    margin-top: 8px;
+  }
+</style>

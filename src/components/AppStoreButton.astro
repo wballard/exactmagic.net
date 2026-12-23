@@ -1,0 +1,75 @@
+---
+import { appStoreUrl, type App } from '../data/apps';
+
+interface Props {
+  app: App;
+}
+
+const { app } = Astro.props;
+const url = appStoreUrl(app);
+---
+
+{
+  url ? (
+    <a class="store" href={url} rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14" />
+      </svg>
+      <span>
+        <small>Download on the</small>
+        App Store
+      </span>
+    </a>
+  ) : (
+    <p class="store soon">Coming soon to the App Store</p>
+  )
+}
+
+<style>
+  .store {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 22px 9px 16px;
+    border-radius: 12px;
+    background: var(--text);
+    color: var(--bg);
+    font-size: 21px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+    transition: transform 0.3s var(--ease), opacity 0.3s;
+  }
+
+  a.store:hover {
+    text-decoration: none;
+    transform: scale(1.03);
+  }
+
+  .store small {
+    display: block;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0;
+  }
+
+  .store svg {
+    width: 26px;
+    height: 26px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .soon {
+    margin: 0;
+    padding: 11px 22px;
+    border-radius: 99px;
+    font-size: 17px;
+    font-weight: 500;
+    background: color-mix(in srgb, var(--text) 8%, transparent);
+    color: var(--text);
+  }
+</style>

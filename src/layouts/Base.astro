@@ -1,0 +1,174 @@
+---
+import '../styles/global.css';
+import { nav, site } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** An absolute or root-relative image for link previews. */
+  image?: string;
+}
+
+const { title, description = site.tagline, image = '/apple-touch-icon.png' } = Astro.props;
+const fullTitle = title ? `${title} — ${site.name}` : site.name;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const here = Astro.url.pathname.replace(/\.html$/, '');
+const isCurrent = (href: string) => (href === '/' ? here === '/' || here === '' : here.startsWith(href));
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(image, Astro.site)} />
+    <meta name="twitter:card" content="summary" />
+    <slot name="head" />
+    <script is:inline>
+      document.documentElement.classList.add('js');
+    </script>
+  </head>
+  <body>
+    <header class="nav">
+      <div class="wrap nav-inner">
+        <a class="brand" href="/" aria-label={`${site.name} home`}>
+          <span class="mark" aria-hidden="true"></span>
+          {site.name}
+        </a>
+        <nav aria-label="Primary">
+          {nav.map(({ href, label }) => <a href={href} aria-current={isCurrent(href) ? 'page' : undefined}>{label}</a>)}
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="footer">
+      <div class="wrap footer-inner">
+        <p class="fine">Copyright © {new Date().getFullYear()} {site.name}. All rights reserved.</p>
+        <nav class="fine" aria-label="Footer">
+          {nav.map(({ href, label }) => <a href={href}>{label}</a>)}
+          <a href={`mailto:${site.supportEmail}`}>Contact</a>
+        </nav>
+      </div>
+      <p class="wrap fine legal">
+        Apple, iPhone, iPad, Mac, Apple Watch, Apple TV, Siri, SharePlay, FaceTime and App Store are trademarks of
+        Apple Inc., registered in the U.S. and other countries.
+      </p>
+    </footer>
+
+    <script>
+      const reveal = new IntersectionObserver(
+        (entries) =>
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('in');
+            reveal.unobserve(entry.target);
+          }),
+        { rootMargin: '0px 0px -12% 0px' },
+      );
+      document.querySelectorAll('[data-reveal]').forEach((el) => reveal.observe(el));
+    </script>
+  </body>
+</html>
+
+<style>
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--nav-bg);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 52px;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--text);
+  }
+
+  .brand:hover {
+    text-decoration: none;
+  }
+
+  /* The mark: a small sparkle, Exact Magic's own. */
+  .mark {
+    width: 18px;
+    height: 18px;
+    background: conic-gradient(from 210deg, #3fb6d9, #7c5cff, #c04fd8, #ff8a3d, #3fb6d9);
+    clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
+  }
+
+  .nav nav {
+    display: flex;
+    gap: clamp(18px, 3vw, 32px);
+  }
+
+  .nav nav a {
+    font-size: 14px;
+    color: var(--text-2);
+    transition: color 0.2s;
+  }
+
+  .nav nav a:hover,
+  .nav nav a[aria-current='page'] {
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .footer {
+    background: var(--bg-alt);
+    border-top: 1px solid var(--hairline);
+    padding-block: 22px 28px;
+  }
+
+  .footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    justify-content: space-between;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  .footer nav {
+    display: flex;
+    gap: 20px;
+  }
+
+  .footer nav a {
+    color: var(--text-2);
+  }
+
+  .legal {
+    padding-top: 14px;
+  }
+</style>

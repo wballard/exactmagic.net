@@ -1,0 +1,87 @@
+---
+import type { Question } from '../data/apps';
+
+interface Props {
+  questions: readonly Question[];
+}
+
+const { questions } = Astro.props;
+---
+
+<div class="faq">
+  {
+    questions.map(({ q, a }) => (
+      <details>
+        <summary>{q}</summary>
+        <p>{a}</p>
+      </details>
+    ))
+  }
+</div>
+
+<style>
+  .faq {
+    max-width: 780px;
+    margin-inline: auto;
+    border-top: 1px solid var(--hairline);
+  }
+
+  details {
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    padding: 22px 0;
+    font-size: 21px;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary::after {
+    content: '';
+    flex: none;
+    width: 10px;
+    height: 10px;
+    border-right: 2px solid var(--text-2);
+    border-bottom: 2px solid var(--text-2);
+    rotate: 45deg;
+    translate: 0 -3px;
+    transition: rotate 0.35s var(--ease), translate 0.35s var(--ease);
+  }
+
+  details[open] summary::after {
+    rotate: 225deg;
+    translate: 0 3px;
+  }
+
+  details p {
+    padding: 0 40px 24px 0;
+    color: var(--text-2);
+  }
+
+  @supports (interpolate-size: allow-keywords) {
+    :root {
+      interpolate-size: allow-keywords;
+    }
+
+    details::details-content {
+      block-size: 0;
+      overflow: hidden;
+      transition: block-size 0.4s var(--ease), content-visibility 0.4s allow-discrete;
+    }
+
+    details[open]::details-content {
+      block-size: auto;
+    }
+  }
+</style>

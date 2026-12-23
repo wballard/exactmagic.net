@@ -1,0 +1,36 @@
+---
+import AppCard from '../components/AppCard.astro';
+import { apps } from '../data/apps';
+import { site } from '../data/site';
+import Base from '../layouts/Base.astro';
+---
+
+<Base>
+  <section class="intro wrap center">
+    <h1 class="display" data-reveal>{site.name}</h1>
+    <p class="lede" data-reveal style="--delay: 0.08s">{site.tagline}</p>
+  </section>
+
+  <section class="wrap apps" aria-label="Apps">
+    {apps.map((app) => <AppCard app={app} />)}
+  </section>
+</Base>
+
+<style>
+  .intro {
+    padding-block: clamp(72px, 12vw, 150px) clamp(48px, 7vw, 88px);
+    display: grid;
+    gap: 18px;
+    justify-items: center;
+  }
+
+  .intro .lede {
+    max-width: 560px;
+  }
+
+  .apps {
+    display: grid;
+    gap: 28px;
+    padding-bottom: clamp(72px, 10vw, 140px);
+  }
+</style>

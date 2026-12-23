@@ -1,0 +1,398 @@
+---
+import { getImage } from 'astro:assets';
+import AppIcon from '../components/AppIcon.astro';
+import AppStoreButton from '../components/AppStoreButton.astro';
+import Device from '../components/Device.astro';
+import Glyph from '../components/Glyph.astro';
+import { apps, type App } from '../data/apps';
+import Base from '../layouts/Base.astro';
+
+export const getStaticPaths = () => apps.map((app) => ({ params: { app: app.slug }, props: { app } }));
+
+interface Props {
+  app: App;
+}
+
+const { app } = Astro.props;
+const [from, to] = app.palette;
+const [mac, ...others] = app.everywhere;
+const preview = await getImage({ src: app.icon, width: 512, height: 512, format: 'png' });
+---
+
+<Base title={app.name} description={app.summary} image={preview.src}>
+  <article style={`--from: ${from}; --to: ${to}`}>
+    <section class="hero">
+      <div class="glow" aria-hidden="true"></div>
+      <div class="wrap center hero-copy">
+        <div data-reveal><AppIcon app={app} size={136} eager /></div>
+        <h1 class="display" data-reveal style="--delay: 0.05s">{app.name}</h1>
+        <p class="headline tint" data-reveal style="--delay: 0.1s">{app.subtitle}</p>
+        <p class="lede summary" data-reveal style="--delay: 0.15s">{app.summary}</p>
+        <div class="cta" data-reveal style="--delay: 0.2s">
+          <AppStoreButton app={app} />
+          <p class="fine">{app.platforms.join(' · ')}</p>
+        </div>
+      </div>
+      <div class="wrap fan">
+        {
+          app.hero.map((shot, i) => (
+            <div class:list={['fan-item', `fan-${i}`]} data-reveal style={`--delay: ${0.25 + i * 0.08}s`}>
+              <Device shot={shot} sizes="(max-width: 734px) 42vw, 320px" eager={i === 1} />
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    {
+      app.features.map((feature, i) => (
+        <section class:list={['section', 'feature', { alt: i % 2 === 0, flip: i % 2 === 1 }]}>
+          <div class="wrap feature-grid">
+            <div class="feature-copy" data-reveal>
+              <p class="eyebrow tint">{feature.eyebrow}</p>
+              <h2 class="headline">{feature.title}</h2>
+              <p class="lede">{feature.body}</p>
+            </div>
+            <div class="feature-shot" data-reveal style="--delay: 0.1s">
+              <Device shot={feature.shot} sizes="(max-width: 734px) 70vw, 340px" />
+            </div>
+          </div>
+        </section>
+      ))
+    }
+
+    <section class="section">
+      <div class="wrap">
+        <h2 class="headline center" data-reveal>Roll without even<br />opening the app.</h2>
+        <ul class="tiles">
+          {
+            app.tiles.map((tile, i) => (
+              <li class="tile" data-reveal style={`--delay: ${(i % 3) * 0.06}s`}>
+                <span class="tile-glyph">
+                  <Glyph name={tile.glyph} />
+                </span>
+                <h3 class="title">{tile.title}</h3>
+                <p>{tile.body}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <section class="section alt everywhere">
+      <div class="wrap">
+        <h2 class="headline center" data-reveal>Every screen at your table.</h2>
+        <div class="mac" data-reveal>
+          <Device shot={mac} sizes="(max-width: 1068px) 92vw, 980px" />
+          <div class="caption center">
+            <h3 class="title">{mac.title}</h3>
+            <p class="lede">{mac.body}</p>
+          </div>
+        </div>
+        <div class="others">
+          {
+            others.map((place, i) => (
+              <div class:list={['place', place.device]} data-reveal style={`--delay: ${i * 0.08}s`}>
+                <div class="place-shot">
+                  <Device shot={place} sizes="(max-width: 734px) 80vw, 320px" />
+                </div>
+                <h3 class="title">{place.title}</h3>
+                <p>{place.body}</p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="section gallery-section">
+      <div class="wrap">
+        <h2 class="headline center" data-reveal>Take a closer look.</h2>
+      </div>
+      <ul class="gallery" aria-label={`${app.name} screenshots`}>
+        {
+          app.gallery.map((shot) => (
+            <li>
+              <Device shot={shot} sizes="260px" />
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="section alt closing">
+      <div class="wrap center" data-reveal>
+        <AppIcon app={app} size={96} />
+        <h2 class="headline">{app.name}</h2>
+        <p class="lede">{app.subtitle}</p>
+        <div class="cta">
+          <AppStoreButton app={app} />
+        </div>
+        <p class="more">
+          <a href="/support">Questions? Visit Support ›</a>
+          <a href="/privacy">Privacy ›</a>
+        </p>
+      </div>
+    </section>
+  </article>
+</Base>
+
+<style>
+  .tint {
+    background: linear-gradient(100deg, var(--from), var(--to));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Hero */
+
+  .hero {
+    position: relative;
+    overflow: hidden;
+    padding-top: clamp(56px, 9vw, 112px);
+  }
+
+  .glow {
+    position: absolute;
+    inset: -20% -10% auto;
+    height: 900px;
+    background:
+      radial-gradient(40% 50% at 30% 30%, color-mix(in srgb, var(--from) 28%, transparent), transparent 70%),
+      radial-gradient(40% 50% at 72% 46%, color-mix(in srgb, var(--to) 24%, transparent), transparent 70%);
+    filter: blur(40px);
+    pointer-events: none;
+  }
+
+  .hero-copy {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    gap: 14px;
+  }
+
+  .hero-copy h1 {
+    margin-top: 18px;
+  }
+
+  .summary {
+    max-width: 640px;
+    margin-top: 6px;
+  }
+
+  .cta {
+    display: grid;
+    justify-items: center;
+    gap: 14px;
+    margin-top: 22px;
+  }
+
+  .fan {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    margin-top: clamp(48px, 7vw, 88px);
+    margin-bottom: -9%;
+    pointer-events: none;
+  }
+
+  .fan-item {
+    width: min(320px, 38vw);
+  }
+
+  .fan-0,
+  .fan-2 {
+    margin-bottom: -6%;
+  }
+
+  .fan-0 {
+    margin-right: -6%;
+    rotate: -6deg;
+  }
+
+  .fan-1 {
+    position: relative;
+    z-index: 1;
+  }
+
+  .fan-2 {
+    margin-left: -6%;
+    rotate: 6deg;
+  }
+
+  /* Features */
+
+  .feature {
+    position: relative;
+    z-index: 1;
+  }
+
+  .feature-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: clamp(40px, 8vw, 120px);
+  }
+
+  .feature-copy {
+    display: grid;
+    gap: 16px;
+  }
+
+  .feature-shot {
+    width: min(340px, 100%);
+    justify-self: center;
+  }
+
+  .flip .feature-copy {
+    order: 2;
+  }
+
+  /* Tiles */
+
+  .tiles {
+    list-style: none;
+    margin: clamp(48px, 6vw, 72px) 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 20px;
+  }
+
+  .tile {
+    display: grid;
+    align-content: start;
+    gap: 10px;
+    padding: 36px 32px 40px;
+    border-radius: var(--radius);
+    background: var(--bg-alt);
+  }
+
+  .tile p {
+    color: var(--text-2);
+  }
+
+  .tile-glyph {
+    font-size: 40px;
+    line-height: 1;
+    margin-bottom: 10px;
+  }
+
+  .tile-glyph {
+    color: var(--to);
+  }
+
+  /* Everywhere */
+
+  .mac {
+    margin-top: clamp(48px, 6vw, 80px);
+  }
+
+  .caption {
+    max-width: 620px;
+    margin: 40px auto 0;
+    display: grid;
+    gap: 10px;
+  }
+
+  .others {
+    margin-top: clamp(64px, 8vw, 110px);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(28px, 4vw, 56px);
+    align-items: end;
+    text-align: center;
+  }
+
+  .place {
+    display: grid;
+    gap: 10px;
+  }
+
+  .place p {
+    color: var(--text-2);
+  }
+
+  .place-shot {
+    margin-inline: auto;
+    margin-bottom: 26px;
+    width: 100%;
+  }
+
+  .place.watch .place-shot {
+    width: 58%;
+  }
+
+  .place.ipad .place-shot {
+    width: 76%;
+  }
+
+  /* Gallery: a row of screens to swipe through. */
+
+  .gallery {
+    list-style: none;
+    margin: clamp(48px, 6vw, 72px) 0 0;
+    padding: 20px max(var(--gutter), (100% - var(--measure)) / 2) 40px;
+    display: flex;
+    gap: 28px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: max(var(--gutter), (100% - var(--measure)) / 2);
+    scrollbar-width: none;
+  }
+
+  .gallery::-webkit-scrollbar {
+    display: none;
+  }
+
+  .gallery li {
+    flex: none;
+    width: 260px;
+    scroll-snap-align: start;
+  }
+
+  /* Closing */
+
+  .closing .wrap {
+    display: grid;
+    justify-items: center;
+    gap: 14px;
+  }
+
+  .closing h2 {
+    margin-top: 14px;
+  }
+
+  .more {
+    display: flex;
+    gap: 28px;
+    margin-top: 18px;
+    font-size: 17px;
+  }
+
+  @media (max-width: 734px) {
+    .feature-grid {
+      grid-template-columns: 1fr;
+      text-align: center;
+    }
+
+    .flip .feature-copy {
+      order: 0;
+    }
+
+    .feature-shot {
+      width: min(300px, 72vw);
+    }
+
+    .others {
+      grid-template-columns: 1fr;
+      gap: 72px;
+    }
+
+    .place-shot {
+      width: 86%;
+    }
+  }
+</style>

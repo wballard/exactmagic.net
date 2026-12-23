@@ -1,0 +1,129 @@
+---
+import AppIcon from './AppIcon.astro';
+import AppStoreButton from './AppStoreButton.astro';
+import Device from './Device.astro';
+import type { App } from '../data/apps';
+
+interface Props {
+  app: App;
+}
+
+const { app } = Astro.props;
+const [from, to] = app.palette;
+---
+
+<article class="card" style={`--from: ${from}; --to: ${to}`} data-reveal>
+  <div class="copy">
+    <AppIcon app={app} size={88} eager />
+    <h2 class="headline">{app.name}</h2>
+    <p class="lede">{app.subtitle}</p>
+    <p class="fine">{app.platforms.join(' · ')}</p>
+    <div class="actions">
+      <AppStoreButton app={app} />
+      <a class="learn" href={`/${app.slug}`}>Learn more ›</a>
+    </div>
+  </div>
+  <a class="peek" href={`/${app.slug}`} tabindex="-1" aria-hidden="true">
+    <Device shot={app.hero[1]} sizes="(max-width: 734px) 60vw, 300px" eager />
+  </a>
+  <a class="cover" href={`/${app.slug}`} aria-label={`${app.name}: learn more`}></a>
+</article>
+
+<style>
+  .card {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    align-items: center;
+    gap: 40px;
+    padding: clamp(36px, 5vw, 64px) clamp(28px, 5vw, 72px) 0;
+    border-radius: calc(var(--radius) + 8px);
+    background: var(--bg-alt);
+    transition: transform 0.6s var(--ease), box-shadow 0.6s var(--ease);
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      radial-gradient(60% 70% at 85% 30%, color-mix(in srgb, var(--from) 26%, transparent), transparent 70%),
+      radial-gradient(50% 60% at 70% 100%, color-mix(in srgb, var(--to) 24%, transparent), transparent 70%);
+  }
+
+  .card:hover {
+    transform: scale(1.01);
+    box-shadow: var(--shadow);
+  }
+
+  .copy {
+    display: grid;
+    justify-items: start;
+    gap: 10px;
+    padding-bottom: clamp(36px, 5vw, 64px);
+  }
+
+  .copy h2 {
+    margin-top: 16px;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 22px;
+    margin-top: 18px;
+  }
+
+  .learn {
+    position: relative;
+    z-index: 2;
+    font-size: 19px;
+  }
+
+  .actions :global(a.store) {
+    position: relative;
+    z-index: 2;
+  }
+
+  .peek {
+    width: min(300px, 100%);
+    justify-self: center;
+    margin-bottom: -22%;
+    transition: translate 0.6s var(--ease);
+  }
+
+  .card:hover .peek {
+    translate: 0 -12px;
+  }
+
+  /* The whole card is one link; the buttons above it stay their own. */
+  .cover {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+
+  @media (max-width: 734px) {
+    .card {
+      grid-template-columns: 1fr;
+      text-align: center;
+    }
+
+    .copy {
+      justify-items: center;
+      padding-bottom: 0;
+    }
+
+    .actions {
+      justify-content: center;
+    }
+
+    .peek {
+      width: 62%;
+    }
+  }
+</style>

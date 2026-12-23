@@ -1,0 +1,129 @@
+---
+import { apps } from '../data/apps';
+import { site } from '../data/site';
+import Base from '../layouts/Base.astro';
+
+const updated = 'December 23, 2026';
+const names = new Intl.ListFormat('en', { type: 'conjunction' }).format(apps.map((app) => app.name));
+---
+
+<Base title="Privacy Policy" description={`${site.name} collects no data. No accounts, no analytics, no ads, no servers.`}>
+  <section class="section">
+    <div class="wrap center head">
+      <h1 class="display" data-reveal>Privacy</h1>
+      <p class="lede" data-reveal style="--delay: 0.08s">The short version: we collect nothing.</p>
+    </div>
+
+    <ul class="wrap promises" data-reveal style="--delay: 0.14s">
+      <li><strong>No data collected</strong><span>Nothing you do in our apps is sent to us.</span></li>
+      <li><strong>No accounts</strong><span>There’s nothing to sign up for.</span></li>
+      <li><strong>No tracking</strong><span>No analytics, no ads, no third-party code.</span></li>
+      <li><strong>No servers</strong><span>We don’t run any. There’s nowhere for data to go.</span></li>
+    </ul>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap prose">
+      <p class="fine">Last updated {updated}</p>
+
+      <h2>What we collect</h2>
+      <p>
+        <strong>Nothing.</strong> {site.name} doesn’t collect, store, sell or share any personal information. Our apps,
+        {names}, have no accounts, no analytics, no advertising and no third-party tracking. We don’t operate any servers
+        that our apps talk to, so there is no copy of your information anywhere we can see it.
+      </p>
+
+      <h2>What stays on your device</h2>
+      <p>
+        Your dice designs, roll history and settings are kept on your device so the app can remember them. Widgets, the
+        Messages app and Apple Watch read them from the same place on your devices.
+      </p>
+
+      <h2>iCloud</h2>
+      <p>
+        If you’re signed in to iCloud, your designs, roll history and settings sync between your devices through your own
+        private iCloud database, end-to-end encrypted. That data belongs to your Apple Account and is handled by Apple
+        under <a href="https://www.apple.com/legal/privacy/">Apple’s Privacy Policy</a>. We can’t read it, and we never
+        receive it. Sign out of iCloud and everything simply stays on the device.
+      </p>
+
+      <h2>Playing together</h2>
+      <p>
+        When you roll with friends over SharePlay or with devices nearby, your rolls travel directly between the devices
+        in the session, using Apple’s FaceTime and local networking. Nothing passes through us.
+      </p>
+
+      <h2>Siri and Shortcuts</h2>
+      <p>
+        When you ask Siri to roll, the request is handled by Apple on your device or under Apple’s privacy terms. We
+        receive nothing.
+      </p>
+
+      <h2>Crash reports</h2>
+      <p>
+        If you choose to share analytics with app developers in your device’s settings, Apple may send us anonymous crash
+        reports and usage statistics. They contain no personal information, and you can turn this off at any time in
+        Settings › Privacy &amp; Security › Analytics &amp; Improvements.
+      </p>
+
+      <h2>This website</h2>
+      <p>
+        exactmagic.net uses no cookies, no analytics and no tracking scripts. It’s hosted on GitHub Pages, and GitHub may
+        keep standard server logs, such as IP addresses, to run and secure the service, under the
+        <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement"
+          >GitHub Privacy Statement</a
+        >.
+      </p>
+
+      <h2>Children</h2>
+      <p>
+        Because we collect no information from anyone, we collect none from children. Our apps are safe for players of
+        any age.
+      </p>
+
+      <h2>Changes</h2>
+      <p>
+        If this ever changes, we’ll update this page and its date before any new version of an app does anything
+        differently.
+      </p>
+
+      <h2>Questions</h2>
+      <p>Write to us any time at <a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a>.</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .head {
+    display: grid;
+    gap: 16px;
+    justify-items: center;
+  }
+
+  .promises {
+    list-style: none;
+    padding: 0;
+    margin-top: clamp(48px, 6vw, 72px);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+  }
+
+  .promises li {
+    display: grid;
+    gap: 6px;
+    padding: 28px;
+    border-radius: var(--radius);
+    background: var(--bg-alt);
+  }
+
+  .promises strong {
+    font-size: 21px;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+  }
+
+  .promises span {
+    color: var(--text-2);
+  }
+</style>
