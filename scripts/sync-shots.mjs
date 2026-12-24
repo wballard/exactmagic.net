@@ -90,7 +90,7 @@ for (const [name, take] of takes) {
 
 // The icon is two layers in the app; the site shows them flattened, as the Home Screen does.
 const layers = join(app, 'InfiniteDice/AppIcon.icon/Assets');
-execFileSync('magick', [join(layers, 'backdrop.png'), join(layers, 'die.png'), '-gravity', 'center', '-composite', join(assets, 'icon.tmp.png')]);
+execFileSync('magick', [join(layers, 'backdrop.png'), join(layers, 'die.png'), '-gravity', 'center', '-composite', '-strip', '-define', 'png:exclude-chunks=date,time', join(assets, 'icon.tmp.png')]);
 renameSync(join(assets, 'icon.tmp.png'), join(assets, 'icon.png'));
 
 for (const [version, shots] of from) console.log(`✓ ${version}: ${shots.length} shots${version === versions[0] ? '' : ` (${shots.join(', ')})`}`);
