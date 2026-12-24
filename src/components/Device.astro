@@ -1,4 +1,5 @@
 ---
+import { existsSync } from 'node:fs';
 import { Image } from 'astro:assets';
 import type { Shot } from '../data/apps';
 
@@ -11,6 +12,15 @@ interface Props {
 }
 
 const { shot, sizes, eager = false, class: className } = Astro.props;
+
+/** The recording's two encodings, smallest first, if `npm run shots` has written them. */
+const video =
+  shot.video && existsSync(`public/video/${shot.video}.mp4`)
+    ? [
+        { src: `/video/${shot.video}.av1.mp4`, type: 'video/mp4; codecs="av01.0.08M.08"' },
+        { src: `/video/${shot.video}.mp4`, type: 'video/mp4; codecs="avc1.640028"' },
+      ]
+    : undefined;
 
 /** Rendered widths per device, from a phone in a row of three up to a Mac across a Retina display. */
 const widths = {
@@ -34,9 +44,35 @@ const widths = {
       loading={eager ? 'eager' : 'lazy'}
       fetchpriority={eager ? 'high' : 'auto'}
     />
+    {
+      video && (
+        <video muted loop playsinline preload="none" aria-hidden="true" data-autoplay>
+          {video.map((source) => (
+            <source {...source} />
+          ))}
+        </video>
+      )
+    }
   </div>
   {shot.device === 'mac' && <div class="base" aria-hidden="true" />}
 </figure>
+
+<script>
+  // A recording plays only while it's on screen, and never for someone who asked for less motion: the still
+  // beneath it stays until the first frame is ready, so nothing ever flashes black.
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const watcher = new IntersectionObserver((entries) =>
+    entries.forEach(({ target, isIntersecting }) => {
+      const video = target as HTMLVideoElement;
+      if (isIntersecting && !calm.matches) video.play().catch(() => {});
+      else video.pause();
+    }),
+  );
+  document.querySelectorAll<HTMLVideoElement>('video[data-autoplay]').forEach((video) => {
+    video.addEventListener('playing', () => video.classList.add('playing'), { once: true });
+    watcher.observe(video);
+  });
+</script>
 
 <style>
   /* Each frame is drawn in its own width (cqw), so a phone looks the same at 200px as at 400px. */
@@ -46,32 +82,77 @@ const widths = {
     position: relative;
   }
 
+  /* Each device is a bezel (--inset), the frame's corners (--frame-radius) and the glass's (--screen-radius). */
+  .iphone {
+    --inset: 3.4cqw;
+    --frame-radius: 16cqw;
+    --screen-radius: 12.8cqw;
+  }
+
+  .ipad {
+    --inset: 3cqw;
+    --frame-radius: 6cqw;
+    --screen-radius: 3.4cqw;
+  }
+
+  .watch {
+    --inset: 7cqw;
+    --frame-radius: 30cqw;
+    --screen-radius: 22cqw;
+  }
+
+  .mac {
+    --inset: 1.3cqw;
+    --frame-radius: 2.4cqw 2.4cqw 0 0;
+    --screen-radius: 0.8cqw;
+  }
+
+  .tv {
+    --inset: 0.7cqw;
+    --frame-radius: 1.2cqw;
+    --screen-radius: 0.5cqw;
+  }
+
   .screen {
     position: relative;
     overflow: hidden;
+    padding: var(--inset);
+    border-radius: var(--frame-radius);
     background: var(--bezel);
     box-shadow:
       var(--shadow),
       inset 0 0 0 1px rgb(255 255 255 / 0.08);
   }
 
-  .screen img {
+  .screen img,
+  .screen video {
     width: 100%;
+    border-radius: var(--screen-radius);
+  }
+
+  .screen img {
     height: auto;
   }
 
-  .iphone .screen {
-    padding: 3.4cqw;
-    border-radius: 16cqw;
+  /* The recording lies exactly over the still, and shows once it's really playing. */
+  .screen video {
+    position: absolute;
+    inset: var(--inset);
+    width: calc(100% - 2 * var(--inset));
+    height: calc(100% - 2 * var(--inset));
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 0.6s var(--ease);
   }
 
-  .iphone .screen img {
-    border-radius: 12.8cqw;
+  .screen video.playing {
+    opacity: 1;
   }
 
   .iphone .screen::after {
     content: '';
     position: absolute;
+    z-index: 1;
     top: 6.4cqw;
     left: 50%;
     width: 28cqw;
@@ -81,23 +162,8 @@ const widths = {
     background: #000;
   }
 
-  .ipad .screen {
-    padding: 3cqw;
-    border-radius: 6cqw;
-  }
-
-  .ipad .screen img {
-    border-radius: 3.4cqw;
-  }
-
   .watch .screen {
-    padding: 7cqw;
-    border-radius: 30cqw;
     background: linear-gradient(145deg, #4a4a4f, #1c1c1e 55%);
-  }
-
-  .watch .screen img {
-    border-radius: 22cqw;
   }
 
   .watch::after {
@@ -114,12 +180,6 @@ const widths = {
   .mac .screen {
     width: 88%;
     margin-inline: auto;
-    padding: 1.3cqw;
-    border-radius: 2.4cqw 2.4cqw 0 0;
-  }
-
-  .mac .screen img {
-    border-radius: 0.8cqw;
   }
 
   .mac .base {
@@ -140,14 +200,5 @@ const widths = {
     translate: -50% 0;
     border-radius: 0 0 1cqw 1cqw;
     background: #b8babf;
-  }
-
-  .tv .screen {
-    padding: 0.7cqw;
-    border-radius: 1.2cqw;
-  }
-
-  .tv .screen img {
-    border-radius: 0.5cqw;
   }
 </style>

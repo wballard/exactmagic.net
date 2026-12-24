@@ -1,16 +1,19 @@
 #!/usr/bin/env node
-// Refreshes InfiniteDice's screenshots and icon from the app's own repository, the one place they are made.
+// Refreshes InfiniteDice's screenshots, recordings and icon from the app's own repository, the one place they're made.
 //
 // The site keeps its own copies under src/assets/infinitedice (GitHub's builders can't see a sibling checkout), and
 // this brings each one up to date from the newest ../InfiniteDice/marketing/<version>/<device>/raw that has it. A
 // shot is matched by its scene, the name after the number, so the app reordering its shot list moves nothing here,
 // and a version that skipped a device leaves that device's shots as the last version made them.
 //
+// Recordings, marketing/<version>/<device>/video/<name>.mov, are encoded for the web into
+// public/video/infinitedice/<device>-<name>.av1.mp4 (small, for current browsers) and .mp4 (H.264, for the rest).
+//
 //   npm run shots                       # from ../InfiniteDice
 //   npm run shots -- /path/to/InfiniteDice
 
 import { execFileSync } from 'node:child_process';
-import { copyFileSync, existsSync, readdirSync, renameSync, statSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readdirSync, renameSync, statSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -55,6 +58,34 @@ for (const device of dirs(assets)) {
     copyFileSync(found.path, join(assets, device, kept));
     from.set(found.version, [...(from.get(found.version) ?? []), `${device}/${scene(kept)}`]);
   }
+}
+
+// Recordings: the newest take of each, encoded twice, and only when it's newer than what's already here.
+const movies = join(site, 'public/video/infinitedice');
+const encodings = [
+  ['av1.mp4', ['-c:v', 'libsvtav1', '-preset', '6', '-crf', '38', '-svtav1-params', 'tune=0']],
+  ['mp4', ['-c:v', 'libx264', '-preset', 'slow', '-crf', '26', '-profile:v', 'high']],
+];
+const takes = new Map();
+for (const version of [...versions].reverse()) {
+  for (const device of dirs(join(marketing, version))) {
+    const folder = join(marketing, version, device, 'video');
+    if (!existsSync(folder)) continue;
+    for (const file of readdirSync(folder).filter((f) => /\.(mov|mp4)$/i.test(f))) {
+      takes.set(`${device}-${file.replace(/\.\w+$/, '')}`, { path: join(folder, file), version, device });
+    }
+  }
+}
+for (const [name, take] of takes) {
+  mkdirSync(movies, { recursive: true });
+  const width = take.device === 'iphone' || take.device === 'watch' ? 720 : 1440;
+  for (const [extension, codec] of encodings) {
+    const out = join(movies, `${name}.${extension}`);
+    if (existsSync(out) && statSync(out).mtimeMs > statSync(take.path).mtimeMs) continue;
+    execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', take.path, '-an', '-vf', `scale=${width}:-2,fps=60`,
+      ...codec, '-pix_fmt', 'yuv420p', '-movflags', '+faststart', out], { env: { ...process.env, SVT_LOG: '1' } });
+  }
+  console.log(`✓ ${take.version}: ${name} recording`);
 }
 
 // The icon is two layers in the app; the site shows them flattened, as the Home Screen does.

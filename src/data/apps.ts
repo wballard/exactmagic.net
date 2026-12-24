@@ -20,6 +20,9 @@ export interface Shot {
   image: ImageMetadata;
   device: Device;
   alt: string;
+  /** A looping recording that plays over the image once it's in view, named as `npm run shots` writes it under
+   *  public/video. Until that file exists the image stands alone. */
+  video?: string;
 }
 
 export interface Feature {
@@ -79,7 +82,12 @@ export const apps: readonly App[] = [
     palette: ['#3fb6d9', '#c04fd8'],
     hero: [
       { image: tray, device: 'iphone', alt: 'Dice of every style tumbling above the tray of designs.' },
-      { image: handful, device: 'iphone', alt: 'A handful of purple dice, totalled at the top of the table.' },
+      {
+        image: handful,
+        device: 'iphone',
+        alt: 'A handful of purple dice, totalled at the top of the table.',
+        video: 'infinitedice/iphone-roll',
+      },
       { image: precious, device: 'iphone', alt: 'Gold, platinum and diamond dice, totalled at the top of the table.' },
     ],
     features: [
