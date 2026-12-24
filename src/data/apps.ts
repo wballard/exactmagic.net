@@ -87,6 +87,23 @@ export interface App {
 
 export const appStoreUrl = (app: App) => (app.available ? `https://apps.apple.com/app/id${app.appStoreId}` : undefined);
 
+/** Multiple Exposure's two recordings, each over the still it starts from, shown wherever that still leads. */
+const layering: Shot = {
+  image: camera,
+  device: 'iphone',
+  alt: 'Trees and a low sun, layered from two frames in the viewfinder.',
+  video: 'multiple-exposure/iphone-multiple',
+};
+const sweeping: Shot = {
+  image: motion,
+  device: 'iphone',
+  alt: 'Trees blurred into soft streaks by moving the camera.',
+  video: 'multiple-exposure/iphone-motion',
+};
+
+/** A shot without its recording, for a place where something beside it already moves. */
+const still = ({ video: _, ...shot }: Shot): Shot => shot;
+
 export const apps: readonly App[] = [
   {
     slug: 'infinitedice',
@@ -243,8 +260,8 @@ export const apps: readonly App[] = [
     platforms: ['iPhone'],
     palette: ['#f2784b', '#8a5a9e'],
     hero: [
-      { image: motion, device: 'iphone', alt: 'Trees blurred into soft streaks by moving the camera.' },
-      { image: camera, device: 'iphone', alt: 'Trees and a low sun, layered from two frames in the viewfinder.' },
+      still(sweeping),
+      layering,
       { image: blends, device: 'iphone', alt: 'A row of blends, each previewed on the picture.' },
     ],
     features: [
@@ -252,11 +269,7 @@ export const apps: readonly App[] = [
         eyebrow: 'Multiple',
         title: 'See it before you take it.',
         body: 'Every frame you take stays in the viewfinder, blended with what the camera sees now. Line up the next one, press the shutter and watch the picture grow, up to ten frames deep.',
-        shot: {
-          image: camera,
-          device: 'iphone',
-          alt: 'Trees and a low sun, layered from two frames in the viewfinder.',
-        },
+        shot: layering,
       },
       {
         eyebrow: 'Blend',
@@ -268,7 +281,7 @@ export const apps: readonly App[] = [
         eyebrow: 'Motion',
         title: 'Move the camera. On purpose.',
         body: 'Choose how long, press the shutter and sweep. Trees turn to brushstrokes and lights draw lines. Keep it smooth, or let the brightest or darkest parts leave trails. Then layer it with a still.',
-        shot: { image: motion, device: 'iphone', alt: 'Trees blurred into soft streaks by moving the camera.' },
+        shot: sweeping,
       },
       {
         eyebrow: 'Your light',
