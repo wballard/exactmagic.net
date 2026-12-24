@@ -15,7 +15,8 @@ interface Props {
 
 const { app } = Astro.props;
 const [from, to] = app.palette;
-const [mac, ...others] = app.everywhere;
+const { tiles, everywhere } = app;
+const [mac, ...others] = everywhere?.items ?? [];
 const preview = await getImage({ src: app.icon, width: 512, height: 512, format: 'png' });
 ---
 
@@ -63,10 +64,10 @@ const preview = await getImage({ src: app.icon, width: 512, height: 512, format:
 
     <section class="section">
       <div class="wrap">
-        <h2 class="headline center" data-reveal>Roll without even<br />opening the app.</h2>
+        <h2 class="headline center balance" data-reveal>{tiles.headline}</h2>
         <ul class="tiles">
           {
-            app.tiles.map((tile, i) => (
+            tiles.items.map((tile, i) => (
               <li class="tile" data-reveal style={`--delay: ${(i % 3) * 0.06}s`}>
                 <span class="tile-glyph">
                   <Glyph name={tile.glyph} />
@@ -80,31 +81,35 @@ const preview = await getImage({ src: app.icon, width: 512, height: 512, format:
       </div>
     </section>
 
-    <section class="section alt everywhere">
-      <div class="wrap">
-        <h2 class="headline center" data-reveal>Every screen at your table.</h2>
-        <div class="mac" data-reveal>
-          <Device shot={mac} sizes="(max-width: 1068px) 92vw, 980px" />
-          <div class="caption center">
-            <h3 class="title">{mac.title}</h3>
-            <p class="lede">{mac.body}</p>
-          </div>
-        </div>
-        <div class="others">
-          {
-            others.map((place, i) => (
-              <div class:list={['place', place.device]} data-reveal style={`--delay: ${i * 0.08}s`}>
-                <div class="place-shot">
-                  <Device shot={place} sizes="(max-width: 734px) 80vw, 320px" />
-                </div>
-                <h3 class="title">{place.title}</h3>
-                <p>{place.body}</p>
+    {
+      everywhere && mac && (
+        <section class="section alt everywhere">
+          <div class="wrap">
+            <h2 class="headline center balance" data-reveal>{everywhere.headline}</h2>
+            <div class="mac" data-reveal>
+              <Device shot={mac} sizes="(max-width: 1068px) 92vw, 980px" />
+              <div class="caption center">
+                <h3 class="title">{mac.title}</h3>
+                <p class="lede">{mac.body}</p>
               </div>
-            ))
-          }
-        </div>
-      </div>
-    </section>
+            </div>
+            <div class="others">
+              {
+                others.map((place, i) => (
+                  <div class:list={['place', place.device]} data-reveal style={`--delay: ${i * 0.08}s`}>
+                    <div class="place-shot">
+                      <Device shot={place} sizes="(max-width: 734px) 80vw, 320px" />
+                    </div>
+                    <h3 class="title">{place.title}</h3>
+                    <p>{place.body}</p>
+                  </div>
+                ))
+              }
+            </div>
+          </div>
+        </section>
+      )
+    }
 
     <section class="section gallery-section">
       <div class="wrap">
@@ -139,6 +144,12 @@ const preview = await getImage({ src: app.icon, width: 512, height: 512, format:
 </Base>
 
 <style>
+  .balance {
+    text-wrap: balance;
+    max-width: 16ch;
+    margin-inline: auto;
+  }
+
   .tint {
     background: linear-gradient(100deg, var(--from), var(--to));
     -webkit-background-clip: text;

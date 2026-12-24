@@ -2,12 +2,12 @@
 import AppIcon from '../components/AppIcon.astro';
 import Faq from '../components/Faq.astro';
 import Glyph from '../components/Glyph.astro';
-import { apps } from '../data/apps';
+import { appNames, apps } from '../data/apps';
 import { site } from '../data/site';
 import Base from '../layouts/Base.astro';
 ---
 
-<Base title="Support" description={`Help with ${apps.map((app) => app.name).join(' and ')}, and how to reach us.`}>
+<Base title="Support" description={`Help with ${appNames}, and how to reach us.`}>
   <section class="section">
     <div class="wrap center head">
       <h1 class="display" data-reveal>Support</h1>

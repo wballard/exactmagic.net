@@ -13,6 +13,14 @@ import ipadTogether from '../assets/infinitedice/ipad/14-together.png';
 import macDesktop from '../assets/infinitedice/mac/04-desktop.png';
 import tvTable from '../assets/infinitedice/tv/06-tv-table.png';
 import watchHandful from '../assets/infinitedice/watch/03-watch-handful.png';
+import exposureIcon from '../assets/multiple-exposure/icon.png';
+import camera from '../assets/multiple-exposure/iphone/01-camera.png';
+import blends from '../assets/multiple-exposure/iphone/02-blends.png';
+import whiteBalance from '../assets/multiple-exposure/iphone/03-white-balance.png';
+import motion from '../assets/multiple-exposure/iphone/04-motion.png';
+import library from '../assets/multiple-exposure/iphone/05-library.png';
+import picture from '../assets/multiple-exposure/iphone/06-picture.png';
+import edit from '../assets/multiple-exposure/iphone/07-edit.png';
 
 export type Device = 'iphone' | 'ipad' | 'mac' | 'tv' | 'watch';
 
@@ -39,6 +47,17 @@ export interface Tile {
   body: string;
 }
 
+/** A section of the app's page: a headline over what it shows. */
+export interface Section<T> {
+  headline: string;
+  items: readonly T[];
+}
+
+export interface Place extends Shot {
+  title: string;
+  body: string;
+}
+
 export interface Question {
   q: string;
   a: string;
@@ -59,14 +78,14 @@ export interface App {
   palette: readonly [string, string];
   hero: readonly Shot[];
   features: readonly Feature[];
-  tiles: readonly Tile[];
-  everywhere: readonly (Shot & { title: string; body: string })[];
+  tiles: Section<Tile>;
+  /** The app on its other devices, led by the Mac. Left out for an app on one device. */
+  everywhere?: Section<Place>;
   gallery: readonly Shot[];
   faq: readonly Question[];
 }
 
-export const appStoreUrl = (app: App) =>
-  app.available ? `https://apps.apple.com/app/id${app.appStoreId}` : undefined;
+export const appStoreUrl = (app: App) => (app.available ? `https://apps.apple.com/app/id${app.appStoreId}` : undefined);
 
 export const apps: readonly App[] = [
   {
@@ -122,45 +141,59 @@ export const apps: readonly App[] = [
         shot: { image: turntable, device: 'iphone', alt: 'A lava d6 spinning on the turntable.' },
       },
     ],
-    tiles: [
-      { glyph: 'siri', title: 'Ask Siri', body: '“Roll a d20 in InfiniteDice.” Siri reads back what came up.' },
-      { glyph: 'widget', title: 'Widgets', body: 'Roll your shortcuts with a tap, and see your last roll on the Home Screen.' },
-      { glyph: 'control', title: 'Control Center', body: 'Roll a d20 or any shortcut without opening the app.' },
-      { glyph: 'shortcuts', title: 'Shortcuts', body: 'Spotlight and Shortcuts roll any dice you name.' },
-      { glyph: 'shareplay', title: 'Play together', body: 'Roll over FaceTime with SharePlay, or with devices nearby. Everyone sees the same dice.' },
-      { glyph: 'nothing', title: 'Just dice', body: 'No ads. No accounts. No tracking. Nothing to sign up for.' },
-    ],
-    everywhere: [
-      {
-        image: macDesktop,
-        device: 'mac',
-        alt: 'Dice tumbling across a Mac desktop.',
-        title: 'Mac',
-        body: 'Dice tumble right over your screen, or behind your windows on the desktop, with a hot key to roll from any app.',
-      },
-      {
-        image: tvTable,
-        device: 'tv',
-        alt: 'A table full of dice on Apple TV.',
-        title: 'Apple TV',
-        body: 'The whole table fills the screen for game night, played with the remote.',
-      },
-      {
-        image: watchHandful,
-        device: 'watch',
-        alt: 'A d20 roll on Apple Watch.',
-        title: 'Apple Watch',
-        body: 'Roll from your wrist, and turn the Digital Crown to change your dice.',
-      },
-      {
-        image: ipadTogether,
-        device: 'ipad',
-        alt: 'A shared roll on iPad.',
-        video: 'infinitedice/ipad-roll',
-        title: 'iPad',
-        body: 'A table as big as the game. Roll with everyone on the call.',
-      },
-    ],
+    tiles: {
+      headline: 'Roll without even opening the app.',
+      items: [
+        { glyph: 'siri', title: 'Ask Siri', body: '“Roll a d20 in InfiniteDice.” Siri reads back what came up.' },
+        {
+          glyph: 'widget',
+          title: 'Widgets',
+          body: 'Roll your shortcuts with a tap, and see your last roll on the Home Screen.',
+        },
+        { glyph: 'control', title: 'Control Center', body: 'Roll a d20 or any shortcut without opening the app.' },
+        { glyph: 'shortcuts', title: 'Shortcuts', body: 'Spotlight and Shortcuts roll any dice you name.' },
+        {
+          glyph: 'shareplay',
+          title: 'Play together',
+          body: 'Roll over FaceTime with SharePlay, or with devices nearby. Everyone sees the same dice.',
+        },
+        { glyph: 'nothing', title: 'Just dice', body: 'No ads. No accounts. No tracking. Nothing to sign up for.' },
+      ],
+    },
+    everywhere: {
+      headline: 'Every screen at your table.',
+      items: [
+        {
+          image: macDesktop,
+          device: 'mac',
+          alt: 'Dice tumbling across a Mac desktop.',
+          title: 'Mac',
+          body: 'Dice tumble right over your screen, or behind your windows on the desktop, with a hot key to roll from any app.',
+        },
+        {
+          image: tvTable,
+          device: 'tv',
+          alt: 'A table full of dice on Apple TV.',
+          title: 'Apple TV',
+          body: 'The whole table fills the screen for game night, played with the remote.',
+        },
+        {
+          image: watchHandful,
+          device: 'watch',
+          alt: 'A d20 roll on Apple Watch.',
+          title: 'Apple Watch',
+          body: 'Roll from your wrist, and turn the Digital Crown to change your dice.',
+        },
+        {
+          image: ipadTogether,
+          device: 'ipad',
+          alt: 'A shared roll on iPad.',
+          video: 'infinitedice/ipad-roll',
+          title: 'iPad',
+          body: 'A table as big as the game. Roll with everyone on the call.',
+        },
+      ],
+    },
     gallery: [
       { image: natural20, device: 'iphone', alt: 'A natural 20.' },
       { image: handful, device: 'iphone', alt: 'A handful of dice.' },
@@ -198,6 +231,124 @@ export const apps: readonly App[] = [
       },
     ],
   },
+  {
+    slug: 'multiple-exposure',
+    name: 'Multiple Exposure',
+    subtitle: 'Many moments. One picture.',
+    summary:
+      'Layer up to ten frames into one picture, right in the camera, and watch it build as you shoot. Or move your iPhone while the shutter is open, and paint with the light.',
+    icon: exposureIcon,
+    appStoreId: '6851671546',
+    available: false,
+    platforms: ['iPhone'],
+    palette: ['#f2784b', '#8a5a9e'],
+    hero: [
+      { image: motion, device: 'iphone', alt: 'Trees blurred into soft streaks by moving the camera.' },
+      { image: camera, device: 'iphone', alt: 'Trees and a low sun, layered from two frames in the viewfinder.' },
+      { image: blends, device: 'iphone', alt: 'A row of blends, each previewed on the picture.' },
+    ],
+    features: [
+      {
+        eyebrow: 'Multiple',
+        title: 'See it before you take it.',
+        body: 'Every frame you take stays in the viewfinder, blended with what the camera sees now. Line up the next one, press the shutter and watch the picture grow, up to ten frames deep.',
+        shot: {
+          image: camera,
+          device: 'iphone',
+          alt: 'Trees and a low sun, layered from two frames in the viewfinder.',
+        },
+      },
+      {
+        eyebrow: 'Blend',
+        title: 'Lighten. Darken. Something stranger.',
+        body: 'All the blend modes you know from the darkroom and the desktop, each shown on your own picture before you choose. Every frame can have its own, at any strength.',
+        shot: { image: blends, device: 'iphone', alt: 'A row of blends, each previewed on the picture.' },
+      },
+      {
+        eyebrow: 'Motion',
+        title: 'Move the camera. On purpose.',
+        body: 'Choose how long, press the shutter and sweep. Trees turn to brushstrokes and lights draw lines. Keep it smooth, or let the brightest or darkest parts leave trails. Then layer it with a still.',
+        shot: { image: motion, device: 'iphone', alt: 'Trees blurred into soft streaks by moving the camera.' },
+      },
+      {
+        eyebrow: 'Your light',
+        title: 'Set the mood, frame by frame.',
+        body: 'Give each frame its own white balance and exposure: one warm, the next cool. Save the white balances you love and use them again.',
+        shot: { image: whiteBalance, device: 'iphone', alt: 'White balance presets from Shade to Tungsten.' },
+      },
+      {
+        eyebrow: 'Edit',
+        title: 'Change your mind any time.',
+        body: 'Your frames are never flattened. Reorder them, swap a blend, or turn one down, days later. Undo steps back through all of it.',
+        shot: { image: edit, device: 'iphone', alt: 'Three frames and their blends in the editor.' },
+      },
+    ],
+    tiles: {
+      headline: 'Everything close at hand.',
+      items: [
+        {
+          glyph: 'raw',
+          title: 'RAW',
+          body: 'Shoot RAW, or ProRAW on iPhones that have it, and keep every frame’s original.',
+        },
+        {
+          glyph: 'lock',
+          title: 'From the Lock Screen',
+          body: 'Add its button to your Lock Screen or Control Center and start shooting at once.',
+        },
+        {
+          glyph: 'shortcuts',
+          title: 'Shortcuts',
+          body: 'Take a frame, choose a blend or finish a picture from a shortcut.',
+        },
+        { glyph: 'photos', title: 'Saved to Photos', body: 'Finished pictures go to an album of their own in Photos.' },
+        {
+          glyph: 'fold',
+          title: 'At home on iPhone Duo',
+          body: 'Closed, open or half-folded on a table, the controls go where your hands are.',
+        },
+        { glyph: 'nothing', title: 'Just a camera', body: 'No ads. No accounts. No tracking. Nothing to sign up for.' },
+      ],
+    },
+    gallery: [
+      { image: camera, device: 'iphone', alt: 'Two frames layered in the viewfinder.' },
+      { image: blends, device: 'iphone', alt: 'Choosing a blend.' },
+      { image: motion, device: 'iphone', alt: 'A Motion picture.' },
+      { image: whiteBalance, device: 'iphone', alt: 'White balance presets.' },
+      { image: edit, device: 'iphone', alt: 'The editor.' },
+      { image: picture, device: 'iphone', alt: 'A finished picture, saved to Photos.' },
+      { image: library, device: 'iphone', alt: 'Your pictures.' },
+    ],
+    faq: [
+      {
+        q: 'How do I make a multiple exposure?',
+        a: 'Take a picture, then another. Each one joins the last in the viewfinder. Tap Blend to change how they mix, Undo to take one back, and Done when you like it.',
+      },
+      {
+        q: 'What is Motion for?',
+        a: 'It’s for intentional camera movement: moving the camera while the shutter is open, to blur a scene into shapes and color. Choose how long, press the shutter and sweep. Press again to stop early.',
+      },
+      {
+        q: 'Can I mix still frames and Motion?',
+        a: 'Yes. Any picture can have both, up to ten frames in all.',
+      },
+      {
+        q: 'Can I change a picture after I’ve finished it?',
+        a: 'Yes. Tap the small picture beside the shutter to see your pictures, open one and tap Edit. The frames are still separate, so you can change any of them and save it to Photos again.',
+      },
+      {
+        q: 'Where are my pictures?',
+        a: 'In the app, and in Photos, in an album called Multiple Exposure. If you don’t give full access to Photos, they’re kept in the app, and added to your library if you allow that.',
+      },
+      {
+        q: 'Which iPhones does it work on?',
+        a: 'It’s made for iPhone 15 and later, and needs iOS 27.3 or later.',
+      },
+    ],
+  },
 ];
 
 export const appBySlug = (slug: string) => apps.find((app) => app.slug === slug);
+
+/** Every app's name, as a sentence would list them: “InfiniteDice and Multiple Exposure”. */
+export const appNames = new Intl.ListFormat('en', { type: 'conjunction' }).format(apps.map((app) => app.name));

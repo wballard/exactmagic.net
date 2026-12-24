@@ -1,10 +1,9 @@
 ---
-import { apps } from '../data/apps';
+import { appNames } from '../data/apps';
 import { site } from '../data/site';
 import Base from '../layouts/Base.astro';
 
-const updated = 'December 23, 2026';
-const names = new Intl.ListFormat('en', { type: 'conjunction' }).format(apps.map((app) => app.name));
+const updated = 'December 24, 2026';
 ---
 
 <Base title="Privacy Policy" description={`${site.name} collects no data. No accounts, no analytics, no ads, no servers.`}>
@@ -28,35 +27,55 @@ const names = new Intl.ListFormat('en', { type: 'conjunction' }).format(apps.map
 
       <h2>What we collect</h2>
       <p>
-        <strong>Nothing.</strong> {site.name} doesn’t collect, store, sell or share any personal information. Our apps,
-        {names}, have no accounts, no analytics, no advertising and no third-party tracking. We don’t operate any servers
+        <strong>Nothing.</strong> {site.name} doesn’t collect, store, sell or share any personal information.
+        Our apps, {appNames}, have no accounts, no analytics, no advertising and no third-party tracking. We don’t operate any servers
         that our apps talk to, so there is no copy of your information anywhere we can see it.
       </p>
 
       <h2>What stays on your device</h2>
       <p>
-        Your dice designs, roll history and settings are kept on your device so the app can remember them. Widgets, the
-        Messages app and Apple Watch read them from the same place on your devices.
+        What you make in our apps is kept on your device so the app can remember it: your dice designs, roll history and
+        settings in InfiniteDice, and your pictures, their frames and your presets in Multiple Exposure. Widgets and
+        companion apps on your devices read it from the same place.
       </p>
 
-      <h2>iCloud</h2>
+      <h2>Siri and Shortcuts</h2>
+      <p>
+        When you use Siri or Shortcuts with our apps, the request is handled by Apple on your device or under Apple’s
+        privacy terms. We receive nothing.
+      </p>
+
+      <h2>InfiniteDice</h2>
+      <h3>iCloud</h3>
       <p>
         If you’re signed in to iCloud, your designs, roll history and settings sync between your devices through your own
         private iCloud database, end-to-end encrypted. That data belongs to your Apple Account and is handled by Apple
         under <a href="https://www.apple.com/legal/privacy/">Apple’s Privacy Policy</a>. We can’t read it, and we never
         receive it. Sign out of iCloud and everything simply stays on the device.
       </p>
-
-      <h2>Playing together</h2>
+      <h3>Playing together</h3>
       <p>
         When you roll with friends over SharePlay or with devices nearby, your rolls travel directly between the devices
         in the session, using Apple’s FaceTime and local networking. Nothing passes through us.
       </p>
 
-      <h2>Siri and Shortcuts</h2>
+      <h2>Multiple Exposure</h2>
+      <h3>The camera and Photos</h3>
       <p>
-        When you ask Siri to roll, the request is handled by Apple on your device or under Apple’s privacy terms. We
-        receive nothing.
+        Multiple Exposure asks for the camera, which takes the frames that make up your picture, and for your photo
+        library, so your finished pictures can be kept together in an album of their own. You can instead allow it only
+        to add pictures to your library, or nothing at all, and your pictures stay in the app. It never asks for your
+        microphone or your location.
+      </p>
+      <h3>Your pictures</h3>
+      <p>
+        Your pictures and their frames stay on your device, and leave the app only when you save them to Photos or share
+        them. If you use iCloud Photos or iCloud Backup, what they keep is between you and Apple.
+      </p>
+      <p>
+        A finished picture records the date and how it was taken, such as the lens, exposure time, ISO and aperture, and
+        never your location. If you save a picture’s separate frames to Photos, each is copied exactly as it was, so a
+        frame you added from your library keeps whatever its original file held.
       </p>
 
       <h2>Crash reports</h2>
@@ -69,16 +88,15 @@ const names = new Intl.ListFormat('en', { type: 'conjunction' }).format(apps.map
       <h2>This website</h2>
       <p>
         exactmagic.net uses no cookies, no analytics and no tracking scripts. It’s hosted on GitHub Pages, and GitHub may
-        keep standard server logs, such as IP addresses, to run and secure the service, under the
-        <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement"
+        keep standard server logs, such as IP addresses, to run and secure the service, under
+        the <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement"
           >GitHub Privacy Statement</a
         >.
       </p>
 
       <h2>Children</h2>
       <p>
-        Because we collect no information from anyone, we collect none from children. Our apps are safe for players of
-        any age.
+        Because we collect no information from anyone, we collect none from children.
       </p>
 
       <h2>Changes</h2>
