@@ -36,12 +36,17 @@ const versions = dirs(marketing)
   .sort((a, b) => b.localeCompare(a, undefined, { numeric: true }));
 if (!versions.length) fail(`No versioned shots in ${marketing}.`);
 
-/** The newest raw capture of a scene on a device, with the version it came from. */
+/** The newest raw capture of a scene on a device, with the version it came from. A renumbered shot list can leave
+ *  an older capture of the same scene beside the new one, so within a version the latest file wins. */
 const newest = (device, wanted) => {
   for (const version of versions) {
     const raw = join(marketing, version, device, 'raw');
-    const match = existsSync(raw) && readdirSync(raw).find((f) => f.endsWith('.png') && scene(f) === wanted);
-    if (match) return { path: join(raw, match), version };
+    if (!existsSync(raw)) continue;
+    const latest = readdirSync(raw)
+      .filter((f) => f.endsWith('.png') && scene(f) === wanted)
+      .map((f) => join(raw, f))
+      .sort((a, b) => statSync(b).mtimeMs - statSync(a).mtimeMs)[0];
+    if (latest) return { path: latest, version };
   }
 };
 

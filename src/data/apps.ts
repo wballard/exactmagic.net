@@ -156,6 +156,7 @@ export const apps: readonly App[] = [
         image: ipadTogether,
         device: 'ipad',
         alt: 'A shared roll on iPad.',
+        video: 'infinitedice/ipad-roll',
         title: 'iPad',
         body: 'A table as big as the game. Roll with everyone on the call.',
       },
