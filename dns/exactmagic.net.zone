@@ -1,5 +1,5 @@
 ; exactmagic.net, pointed at GitHub Pages.
-; Only the records for @ and www: the registrar keeps its own SOA and NS.
+; The registrar keeps its own SOA and NS.
 ; GitHub's addresses: https://docs.github.com/pages/configuring-a-custom-domain-for-your-github-pages-site
 
 $ORIGIN exactmagic.net.
@@ -16,3 +16,8 @@ $TTL 3600
 @     IN  AAAA   2606:50c0:8003::153
 
 www   IN  CNAME  wballard.github.io.
+
+; Mail: Google Workspace, for support@exactmagic.net.
+@     IN  MX     1 smtp.google.com.
+@     IN  TXT    "v=spf1 include:_spf.google.com ~all"
+@     IN  TXT    "google-site-verification=6fn2Xax6f0cUPHos-kYsXrVcw8iBgmoBBxd6qkiNf3k"
