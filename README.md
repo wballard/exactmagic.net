@@ -9,6 +9,7 @@ npm install
 npm run dev       # http://localhost:4321
 npm run build     # into dist/
 npm run shots     # refresh every app's screenshots and icon from its own repository
+npm run mark      # redraw Exact Magic's mark: the favicon, Home Screen icon and header
 ```
 
 Every app is one entry in [`src/data/apps.ts`](src/data/apps.ts): its copy, screenshots, FAQ and App Store id. Set
