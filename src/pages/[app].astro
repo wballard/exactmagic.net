@@ -17,6 +17,11 @@ const { app } = Astro.props;
 const [from, to] = app.palette;
 const { tiles, everywhere } = app;
 const [mac, ...others] = everywhere?.items ?? [];
+
+// Every section below the hero takes the other shade from the one above it, however many features the app has and
+// whether it shows its other devices.
+const order = [...app.features.map((_, i) => `feature-${i}`), 'tiles', ...(mac ? ['everywhere'] : []), 'gallery', 'closing'];
+const alt = (section: string) => order.indexOf(section) % 2 === 0;
 const preview = await getImage({ src: app.icon, width: 512, height: 512, format: 'png' });
 ---
 
@@ -47,7 +52,7 @@ const preview = await getImage({ src: app.icon, width: 512, height: 512, format:
 
     {
       app.features.map((feature, i) => (
-        <section class:list={['section', 'feature', { alt: i % 2 === 0, flip: i % 2 === 1 }]}>
+        <section class:list={['section', 'feature', { alt: alt(`feature-${i}`), flip: i % 2 === 1 }]}>
           <div class="wrap feature-grid">
             <div class="feature-copy" data-reveal>
               <p class="eyebrow tint">{feature.eyebrow}</p>
@@ -62,7 +67,7 @@ const preview = await getImage({ src: app.icon, width: 512, height: 512, format:
       ))
     }
 
-    <section class="section">
+    <section class:list={['section', { alt: alt('tiles') }]}>
       <div class="wrap">
         <h2 class="headline center balance" data-reveal>{tiles.headline}</h2>
         <ul class="tiles">
@@ -83,7 +88,7 @@ const preview = await getImage({ src: app.icon, width: 512, height: 512, format:
 
     {
       everywhere && mac && (
-        <section class="section alt everywhere">
+        <section class:list={['section', 'everywhere', { alt: alt('everywhere') }]}>
           <div class="wrap">
             <h2 class="headline center balance" data-reveal>{everywhere.headline}</h2>
             <div class="mac" data-reveal>
@@ -111,7 +116,7 @@ const preview = await getImage({ src: app.icon, width: 512, height: 512, format:
       )
     }
 
-    <section class="section gallery-section">
+    <section class:list={['section', 'gallery-section', { alt: alt('gallery') }]}>
       <div class="wrap">
         <h2 class="headline center" data-reveal>Take a closer look.</h2>
       </div>
@@ -126,7 +131,7 @@ const preview = await getImage({ src: app.icon, width: 512, height: 512, format:
       </ul>
     </section>
 
-    <section class="section alt closing">
+    <section class:list={['section', 'closing', { alt: alt('closing') }]}>
       <div class="wrap center" data-reveal>
         <AppIcon app={app} size={96} />
         <h2 class="headline">{app.name}</h2>
@@ -279,6 +284,11 @@ const preview = await getImage({ src: app.icon, width: 512, height: 512, format:
     padding: 36px 32px 40px;
     border-radius: var(--radius);
     background: var(--bg-alt);
+  }
+
+  /* On a shaded section the tiles take the page's own color, so they still stand out from it. */
+  .alt .tile {
+    background: var(--bg);
   }
 
   .tile p {

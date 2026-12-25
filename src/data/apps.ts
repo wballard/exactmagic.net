@@ -21,6 +21,7 @@ import motion from '../assets/multiple-exposure/iphone/04-motion.png';
 import library from '../assets/multiple-exposure/iphone/05-library.png';
 import picture from '../assets/multiple-exposure/iphone/06-picture.png';
 import edit from '../assets/multiple-exposure/iphone/07-edit.png';
+import zoom from '../assets/multiple-exposure/iphone/08-zoom.png';
 
 export type Device = 'iphone' | 'ipad' | 'mac' | 'tv' | 'watch';
 
@@ -87,7 +88,7 @@ export interface App {
 
 export const appStoreUrl = (app: App) => (app.available ? `https://apps.apple.com/app/id${app.appStoreId}` : undefined);
 
-/** Multiple Exposure's two recordings, each over the still it starts from, shown wherever that still leads. */
+/** Multiple Exposure's recordings, each over the still it starts from, shown wherever that still leads. */
 const layering: Shot = {
   image: camera,
   device: 'iphone',
@@ -99,6 +100,12 @@ const sweeping: Shot = {
   device: 'iphone',
   alt: 'Trees blurred into soft streaks by moving the camera.',
   video: 'multiple-exposure/iphone-motion',
+};
+const zooming: Shot = {
+  image: zoom,
+  device: 'iphone',
+  alt: 'The zoom dial open at the bottom of the viewfinder.',
+  video: 'multiple-exposure/iphone-zoom',
 };
 
 /** A shot without its recording, for a place where something beside it already moves. */
@@ -284,6 +291,12 @@ export const apps: readonly App[] = [
         shot: sweeping,
       },
       {
+        eyebrow: 'Zoom',
+        title: 'Every lens. Everywhere between.',
+        body: 'Pinch anywhere in the viewfinder, or slide along the lens buttons for a zoom dial. Tap a lens to glide to it. Every frame can have its own zoom.',
+        shot: zooming,
+      },
+      {
         eyebrow: 'Your light',
         title: 'Set the mood, frame by frame.',
         body: 'Give each frame its own white balance and exposure: one warm, the next cool. Save the white balances you love and use them again.',
@@ -327,6 +340,7 @@ export const apps: readonly App[] = [
       { image: camera, device: 'iphone', alt: 'Two frames layered in the viewfinder.' },
       { image: blends, device: 'iphone', alt: 'Choosing a blend.' },
       { image: motion, device: 'iphone', alt: 'A Motion picture.' },
+      { image: zoom, device: 'iphone', alt: 'The zoom dial.' },
       { image: whiteBalance, device: 'iphone', alt: 'White balance presets.' },
       { image: edit, device: 'iphone', alt: 'The editor.' },
       { image: picture, device: 'iphone', alt: 'A finished picture, saved to Photos.' },
@@ -344,6 +358,10 @@ export const apps: readonly App[] = [
       {
         q: 'Can I mix still frames and Motion?',
         a: 'Yes. Any picture can have both, up to ten frames in all.',
+      },
+      {
+        q: 'Can I zoom between lenses?',
+        a: 'Yes. Pinch anywhere in the viewfinder, or slide along the lens buttons for a zoom dial, and tap a lens to glide to it. Each frame can have its own zoom. ProRAW works at any zoom. RAW needs a whole lens, such as 0.5× or 1×; zoomed in between, or at a 2× that uses the middle of the main camera, pictures are saved as HEIC.',
       },
       {
         q: 'Can I change a picture after I’ve finished it?',
