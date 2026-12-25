@@ -9,7 +9,7 @@ interface Props {
   image?: string;
 }
 
-const { title, description = site.tagline, image = '/apple-touch-icon.png' } = Astro.props;
+const { title, description = site.description, image = '/apple-touch-icon.png' } = Astro.props;
 const fullTitle = title ? `${title} — ${site.name}` : site.name;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const here = Astro.url.pathname.replace(/\.html$/, '');
