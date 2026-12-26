@@ -8,17 +8,19 @@
 //
 // Recordings, marketing/<version>/<device>/video/<name>.mov, are encoded for the web into
 // public/video/<slug>/<device>-<name>.av1.mp4 (small, for current browsers) and .mp4 (H.264, for the rest).
+// Only the recordings src/data/apps.ts names are taken.
 // A still kept as src/assets/<slug>/<device>/<name>.png, with no scene of that name, is the recording's own last frame.
 //
 //   npm run shots                       # every app, from the sibling checkouts below
 //   npm run shots -- infinitedice       # just the apps named
 
 import { execFileSync } from 'node:child_process';
-import { copyFileSync, existsSync, mkdirSync, readdirSync, renameSync, statSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, statSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const site = resolve(fileURLToPath(import.meta.url), '../..');
+const catalog = readFileSync(join(site, 'src/data/apps.ts'), 'utf8');
 const sibling = (name) => join(site, '..', name);
 
 /** Where each app in src/data/apps.ts comes from, by its slug: its repository, and the icon as the Home Screen shows
@@ -111,6 +113,7 @@ const sync = (slug, { repo, icon }) => {
   // Recordings: each encoded twice, and only when it's newer than what's already here.
   const movies = join(site, 'public/video', slug);
   for (const [name, take] of takes) {
+    if (!catalog.includes(`'${slug}/${name}'`)) continue;
     mkdirSync(movies, { recursive: true });
     const width = take.device === 'iphone' || take.device === 'watch' ? 720 : 1440;
     for (const [extension, codec] of encodings) {

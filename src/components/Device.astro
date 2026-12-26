@@ -59,18 +59,50 @@ const widths = {
 
 <script>
   // A recording plays only while it's on screen, and never for someone who asked for less motion: the still
-  // beneath it stays until the first frame is ready, so nothing ever flashes black.
+  // beneath it stays until the recording is really playing, so nothing ever flashes black. Recordings inside a
+  // [data-in-step] element are views of one moment, so they start, pause and loop as one.
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const stages = new Map<Element, HTMLVideoElement[]>();
+  document.querySelectorAll<HTMLVideoElement>('video[data-autoplay]').forEach((video) => {
+    const stage = video.closest('[data-in-step]') ?? video;
+    stages.set(stage, [...(stages.get(stage) ?? []), video]);
+  });
+
+  const onScreen = new Set<Element>();
+  const play = async (stage: Element) => {
+    const videos = stages.get(stage)!;
+    try {
+      await Promise.all(videos.map((video) => video.play()));
+    } catch {
+      return; // Paused again before it began, or not allowed to play: the stills stand in.
+    }
+    if (!onScreen.has(stage)) return;
+    const [lead, ...rest] = videos;
+    rest.forEach((video) => (video.currentTime = lead.currentTime));
+    videos.forEach((video) => video.classList.add('playing'));
+  };
+
   const watcher = new IntersectionObserver((entries) =>
     entries.forEach(({ target, isIntersecting }) => {
-      const video = target as HTMLVideoElement;
-      if (isIntersecting && !calm.matches) video.play().catch(() => {});
-      else video.pause();
+      if (isIntersecting && !calm.matches) {
+        onScreen.add(target);
+        play(target);
+      } else {
+        onScreen.delete(target);
+        stages.get(target)!.forEach((video) => video.pause());
+      }
     }),
   );
-  document.querySelectorAll<HTMLVideoElement>('video[data-autoplay]').forEach((video) => {
-    video.addEventListener('playing', () => video.classList.add('playing'), { once: true });
-    watcher.observe(video);
+  stages.forEach((videos, stage) => {
+    if (videos.length > 1) {
+      videos.forEach((video) => {
+        video.loop = false;
+        video.addEventListener('ended', () => {
+          if (onScreen.has(stage) && videos.every(({ ended }) => ended)) play(stage);
+        });
+      });
+    }
+    watcher.observe(stage);
   });
 </script>
 

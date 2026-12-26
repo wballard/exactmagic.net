@@ -15,12 +15,12 @@ interface Props {
 
 const { app } = Astro.props;
 const [from, to] = app.palette;
-const { showcase, tiles, everywhere } = app;
+const { showcases = [], tiles, everywhere } = app;
 
 // Every section below the hero takes the other shade from the one above it, however many features the app has and
 // whichever of the optional sections it shows.
 const order = [
-  ...(showcase ? ['showcase'] : []),
+  ...showcases.map((_, i) => `showcase-${i}`),
   ...app.features.map((_, i) => `feature-${i}`),
   'tiles',
   ...(everywhere ? ['everywhere'] : []),
@@ -57,20 +57,28 @@ const preview = await getImage({ src: app.icon, width: 512, height: 512, format:
     </section>
 
     {
-      showcase && (
-        <section class:list={['section', 'showcase', { alt: alt('showcase') }]}>
+      showcases.map((showcase, i) => (
+        <section class:list={['section', 'showcase', { alt: alt(`showcase-${i}`) }]}>
           <div class="wrap">
             <div class="showcase-copy center" data-reveal>
               <p class="eyebrow tint">{showcase.eyebrow}</p>
               <h2 class="headline">{showcase.title}</h2>
               <p class="lede">{showcase.body}</p>
             </div>
-            <div class="showcase-shot" data-reveal style="--delay: 0.1s">
-              <Device shot={showcase.shot} sizes="(max-width: 1068px) 92vw, 980px" />
+            <div class:list={['showcase-shots', { pair: showcase.shots.length > 1 }]} data-in-step data-reveal style="--delay: 0.1s">
+              {showcase.shots.map((shot) => (
+                <div class="showcase-shot">
+                  <Device
+                    shot={shot}
+                    sizes={showcase.shots.length > 1 ? '(max-width: 1068px) 60vw, 600px' : '(max-width: 1068px) 92vw, 980px'}
+                  />
+                  {shot.caption && <p class="caption center">{shot.caption}</p>}
+                </div>
+              ))}
             </div>
           </div>
         </section>
-      )
+      ))
     }
 
     {
@@ -269,8 +277,30 @@ const preview = await getImage({ src: app.icon, width: 512, height: 512, format:
     gap: 16px;
   }
 
-  .showcase-shot {
+  .showcase-shots {
     margin-top: clamp(40px, 5vw, 64px);
+  }
+
+  /* A tablet and a phone at about their real sizes beside each other, even on a narrow screen: the same dice on
+     both is the point. */
+  .pair {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: clamp(14px, 5vw, 64px);
+  }
+
+  .pair > :first-child {
+    width: min(600px, 60%);
+  }
+
+  .pair > :last-child {
+    width: min(310px, 31%);
+  }
+
+  .caption {
+    margin-top: 20px;
+    color: var(--text-2);
   }
 
   /* Features */

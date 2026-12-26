@@ -2,6 +2,7 @@ import type { ImageMetadata } from 'astro';
 
 import icon from '../assets/infinitedice/icon.png';
 import natural20 from '../assets/infinitedice/iphone/01-natural-20.png';
+import samsTable from '../assets/infinitedice/iphone/game-night.png';
 import handful from '../assets/infinitedice/iphone/02-handful.png';
 import precious from '../assets/infinitedice/iphone/03-precious.png';
 import tray from '../assets/infinitedice/iphone/06-tray.png';
@@ -9,6 +10,7 @@ import turntable from '../assets/infinitedice/iphone/09-turntable.png';
 import coin from '../assets/infinitedice/iphone/12-coin.png';
 import fate from '../assets/infinitedice/iphone/13-fate.png';
 import percentile from '../assets/infinitedice/iphone/14-percentile.png';
+import mayasTable from '../assets/infinitedice/ipad/game-night.png';
 import ipadTogether from '../assets/infinitedice/ipad/14-together.png';
 import macRoll from '../assets/infinitedice/mac/roll.png';
 import tvTable from '../assets/infinitedice/tv/06-tv-table.png';
@@ -39,6 +41,11 @@ export interface Feature {
   title: string;
   body: string;
   shot: Shot;
+}
+
+/** One thing worth the whole width of the page. Two shots stand side by side, and their recordings play in step. */
+export interface Showcase extends Omit<Feature, 'shot'> {
+  shots: readonly (Shot & { caption?: string })[];
 }
 
 export interface Tile {
@@ -78,8 +85,8 @@ export interface App {
   /** Two colors drawn from the icon, for the headline and the glow behind the hero. */
   palette: readonly [string, string];
   hero: readonly Shot[];
-  /** The one thing to see first, shown as wide as the page right below the hero. */
-  showcase?: Feature;
+  /** What to see first, each as wide as the page, right below the hero. */
+  showcases?: readonly Showcase[];
   features: readonly Feature[];
   tiles: Section<Tile>;
   /** The app on its other devices. Left out for an app on one device. */
@@ -135,17 +142,42 @@ export const apps: readonly App[] = [
       },
       { image: precious, device: 'iphone', alt: 'Gold, platinum and diamond dice, totalled at the top of the table.' },
     ],
-    showcase: {
-      eyebrow: 'On the Mac',
-      title: 'Roll right over your work.',
-      body: 'Press a hot key in any app and dice tumble across your screen, then line up under the result. Or let them play on the desktop, behind your windows.',
-      shot: {
-        image: macRoll,
-        device: 'mac',
-        alt: 'Eight dice lined up over a window on the Mac, under a natural 20.',
-        video: 'infinitedice/mac-roll',
+    showcases: [
+      {
+        eyebrow: 'On the Mac',
+        title: 'Roll right over your work.',
+        body: 'Press a hot key in any app and dice tumble across your screen, then line up under the result. Or let them play on the desktop, behind your windows.',
+        shots: [
+          {
+            image: macRoll,
+            device: 'mac',
+            alt: 'Eight dice lined up over a window on the Mac, under a natural 20.',
+            video: 'infinitedice/mac-roll',
+          },
+        ],
       },
-    },
+      {
+        eyebrow: 'Play together',
+        title: 'Your friends’ dice. On your table.',
+        body: 'Everyone rolls their own dice, and everyone watches them land, with names on every roll. Play over FaceTime with SharePlay, or with devices nearby.',
+        shots: [
+          {
+            image: mayasTable,
+            device: 'ipad',
+            alt: 'Maya’s iPad: her red dice on the table with Sam’s green ones and Priya’s gold natural 20.',
+            video: 'infinitedice/ipad-game-night',
+            caption: 'Maya’s iPad',
+          },
+          {
+            image: samsTable,
+            device: 'iphone',
+            alt: 'Sam’s iPhone, showing the same dice and the same three rolls.',
+            video: 'infinitedice/iphone-game-night',
+            caption: 'Sam’s iPhone',
+          },
+        ],
+      },
+    ],
     features: [
       {
         eyebrow: 'Real physics',
@@ -190,9 +222,9 @@ export const apps: readonly App[] = [
         { glyph: 'control', title: 'Control Center', body: 'Roll a d20 or any shortcut without opening the app.' },
         { glyph: 'shortcuts', title: 'Shortcuts', body: 'Spotlight and Shortcuts roll any dice you name.' },
         {
-          glyph: 'shareplay',
-          title: 'Play together',
-          body: 'Roll over FaceTime with SharePlay, or with devices nearby. Bring your own dice and watch everyone else’s tumble.',
+          glyph: 'messages',
+          title: 'Messages',
+          body: 'Roll right in a conversation on iPhone or iPad, and everyone watches the dice land in the bubble.',
         },
         { glyph: 'nothing', title: 'Just dice', body: 'No ads. No accounts. No tracking. Nothing to sign up for.' },
       ],
