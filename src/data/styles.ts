@@ -1,0 +1,31 @@
+import type { ImageMetadata } from 'astro';
+
+/** One look a die can wear, pictured on its d20. */
+export interface Style {
+  name: string;
+  image: ImageMetadata;
+}
+
+export interface StyleGroup {
+  name: string;
+  styles: readonly Style[];
+}
+
+type Wheel = { name: string; styles: { id: string; name: string }[] }[];
+
+// The app writes its own wheel, and `npm run shots` brings it here with a portrait of every style on it.
+const wheels = import.meta.glob<Wheel>('../assets/*/styles/styles.json', { eager: true, import: 'default' });
+const portraits = import.meta.glob<ImageMetadata>('../assets/*/styles/*.webp', { eager: true, import: 'default' });
+
+/** An app's styles, grouped, named and ordered as the app itself has them. */
+export const styleGroups = (slug: string): readonly StyleGroup[] => {
+  const folder = `../assets/${slug}/styles`;
+  return wheels[`${folder}/styles.json`].map((group) => ({
+    name: group.name,
+    styles: group.styles.map(({ id, name }) => {
+      const image = portraits[`${folder}/${id}.webp`];
+      if (!image) throw new Error(`No portrait of ${name} in ${folder}: run npm run shots.`);
+      return { name, image };
+    }),
+  }));
+};

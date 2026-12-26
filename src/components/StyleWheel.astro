@@ -1,0 +1,93 @@
+---
+import { Image } from 'astro:assets';
+import type { StyleGroup } from '../data/styles';
+
+interface Props {
+  groups: readonly StyleGroup[];
+}
+
+const { groups } = Astro.props;
+
+/** The most dice that stand in one row on a wide screen; a bigger group stands in two even ones. */
+const longestRow = 8;
+const columns = (count: number) => (count <= longestRow ? count : Math.ceil(count / 2));
+---
+
+{
+  groups.map((group) => (
+    <section class="group" data-reveal>
+      <h3 class="title center">{group.name}</h3>
+      <ul style={`--columns: ${columns(group.styles.length)}`}>
+        {group.styles.map(({ name, image }) => (
+          <li>
+            <Image
+              src={image}
+              alt={`A d20 in ${name}, showing its 20.`}
+              widths={[160, 240, 320, 480]}
+              sizes="(max-width: 734px) 22vw, 150px"
+              format="webp"
+              quality={80}
+            />
+            <span class="name">{name}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))
+}
+
+<style>
+  .group {
+    --die: min(150px, 11vw);
+    --gap: clamp(4px, 0.8vw, 10px);
+    margin-top: clamp(44px, 5.5vw, 72px);
+  }
+
+  ul {
+    list-style: none;
+    margin: clamp(16px, 2vw, 26px) auto 0;
+    padding: 0;
+    width: calc(var(--columns) * (var(--die) + var(--gap)));
+    max-width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 22px;
+  }
+
+  li {
+    width: calc(var(--die) + var(--gap));
+    padding-inline: calc(var(--gap) / 2);
+    text-align: center;
+  }
+
+  img {
+    width: 100%;
+    /* Shade that only the clear dice let through, ice and prism, so their pale numbers read on a white page. */
+    background: radial-gradient(closest-side, rgb(0 0 0 / 0.42) 35%, transparent 90%);
+    filter: drop-shadow(0 8px 10px rgb(0 0 0 / 0.28));
+  }
+
+  .name {
+    display: block;
+    margin-top: 6px;
+    font-size: 15px;
+    line-height: 1.2;
+    color: var(--text-2);
+  }
+
+  @media (max-width: 734px) {
+    .group {
+      --die: calc((100vw - 2 * var(--gutter)) / 4 - var(--gap));
+    }
+
+    ul {
+      width: 100%;
+      row-gap: 18px;
+    }
+
+    .name {
+      font-size: 12px;
+    }
+  }
+</style>

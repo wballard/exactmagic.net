@@ -1,5 +1,7 @@
 import type { ImageMetadata } from 'astro';
 
+import { styleGroups, type StyleGroup } from './styles';
+
 import icon from '../assets/infinitedice/icon.png';
 import natural20 from '../assets/infinitedice/iphone/01-natural-20.png';
 import samsTable from '../assets/infinitedice/iphone/game-night.png';
@@ -7,9 +9,17 @@ import handful from '../assets/infinitedice/iphone/02-handful.png';
 import precious from '../assets/infinitedice/iphone/03-precious.png';
 import tray from '../assets/infinitedice/iphone/06-tray.png';
 import turntable from '../assets/infinitedice/iphone/09-turntable.png';
-import coin from '../assets/infinitedice/iphone/12-coin.png';
 import fate from '../assets/infinitedice/iphone/13-fate.png';
-import percentile from '../assets/infinitedice/iphone/14-percentile.png';
+import rubySet from '../assets/infinitedice/iphone/01-set-ruby.png';
+import silverSet from '../assets/infinitedice/iphone/02-set-silver.png';
+import walnutSet from '../assets/infinitedice/iphone/03-set-walnut.png';
+import lightningSet from '../assets/infinitedice/iphone/04-set-lightning.png';
+import mossSet from '../assets/infinitedice/iphone/05-set-moss.png';
+import amethystSet from '../assets/infinitedice/iphone/06-set-amethyst.png';
+import bronzeSet from '../assets/infinitedice/iphone/07-set-bronze.png';
+import cherrySet from '../assets/infinitedice/iphone/08-set-cherry.png';
+import shadowSet from '../assets/infinitedice/iphone/09-set-shadow.png';
+import riverStoneSet from '../assets/infinitedice/iphone/10-set-riverStone.png';
 import mayasTable from '../assets/infinitedice/ipad/game-night.png';
 import ipadTogether from '../assets/infinitedice/ipad/14-together.png';
 import macRoll from '../assets/infinitedice/mac/roll.png';
@@ -62,6 +72,11 @@ export interface Section<T> {
   items: readonly T[];
 }
 
+/** Every look the app's dice come in, under the names the app gives them. */
+export interface Styles extends Omit<Feature, 'shot'> {
+  groups: readonly StyleGroup[];
+}
+
 export interface Place extends Shot {
   title: string;
   body: string;
@@ -88,11 +103,13 @@ export interface App {
   hero: readonly Shot[];
   /** What to see first, each as wide as the page, right below the hero. */
   showcases?: readonly Showcase[];
+  styles?: Styles;
   features: readonly Feature[];
   tiles: Section<Tile>;
   /** The app on its other devices. Left out for an app on one device. */
   everywhere?: Section<Place>;
-  gallery: readonly Shot[];
+  /** A row of screens to swipe through. */
+  gallery: Section<Shot>;
   faq: readonly Question[];
 }
 
@@ -120,6 +137,9 @@ const zooming: Shot = {
 
 /** A shot without its recording, for a place where something beside it already moves. */
 const still = ({ video: _, ...shot }: Shot): Shot => shot;
+
+/** InfiniteDice's styles, in the order its style wheel turns through them. */
+const diceStyles = styleGroups('infinitedice');
 
 export const apps: readonly App[] = [
   {
@@ -179,6 +199,12 @@ export const apps: readonly App[] = [
         ],
       },
     ],
+    styles: {
+      eyebrow: 'Dice that shine',
+      title: `${diceStyles.flatMap(({ styles }) => styles).length} styles. Pick a favorite.`,
+      body: 'Metals that catch the light. Gemstones you can see into. Spells that smolder and swirl. Hardwood grain, amber, moss and bone. Hold any die, pick a style, and it’s yours.',
+      groups: diceStyles,
+    },
     features: [
       {
         eyebrow: 'Real physics',
@@ -191,12 +217,6 @@ export const apps: readonly App[] = [
         title: 'd4 to d20. And then some.',
         body: 'The full polyhedral set, plus percentile dice, Fate dice and a coin. The readout adds it all up the moment the dice land, Fate dice either side of zero, coins heads or tails.',
         shot: { image: fate, device: 'iphone', alt: 'Four Fate dice showing pluses, minuses and blanks.' },
-      },
-      {
-        eyebrow: 'Dice that shine',
-        title: 'Lava, glass, chrome. Even diamond.',
-        body: 'Lava that glows from within, marble, nebula, holograms, circuits and neon, each drawn with its own shader. Pick a style and every die of that design wears it.',
-        shot: { image: precious, device: 'iphone', alt: 'Gold, platinum and diamond dice.' },
       },
       {
         eyebrow: 'A natural 20',
@@ -257,16 +277,21 @@ export const apps: readonly App[] = [
         },
       ],
     },
-    gallery: [
-      { image: natural20, device: 'iphone', alt: 'A natural 20.' },
-      { image: handful, device: 'iphone', alt: 'A handful of dice.' },
-      { image: precious, device: 'iphone', alt: 'Gold, platinum and diamond dice.' },
-      { image: tray, device: 'iphone', alt: 'The tray of designs.' },
-      { image: turntable, device: 'iphone', alt: 'The turntable.' },
-      { image: coin, device: 'iphone', alt: 'A coin landing heads.' },
-      { image: fate, device: 'iphone', alt: 'Fate dice.' },
-      { image: percentile, device: 'iphone', alt: 'Percentile dice.' },
-    ],
+    gallery: {
+      headline: 'Every style is a full set.',
+      items: [
+        { image: rubySet, device: 'iphone', alt: 'A full set in ruby, rolled and totalled.' },
+        { image: silverSet, device: 'iphone', alt: 'A full set in silver, rolled and totalled.' },
+        { image: walnutSet, device: 'iphone', alt: 'A full set in walnut, rolled and totalled.' },
+        { image: lightningSet, device: 'iphone', alt: 'A full set in lightning, rolled and totalled.' },
+        { image: mossSet, device: 'iphone', alt: 'A full set in moss, rolled and totalled.' },
+        { image: amethystSet, device: 'iphone', alt: 'A full set in amethyst, rolled and totalled.' },
+        { image: bronzeSet, device: 'iphone', alt: 'A full set in bronze, rolled and totalled.' },
+        { image: cherrySet, device: 'iphone', alt: 'A full set in cherry, rolled and totalled.' },
+        { image: shadowSet, device: 'iphone', alt: 'A full set in shadow, rolled and totalled.' },
+        { image: riverStoneSet, device: 'iphone', alt: 'A full set in river stone, rolled and totalled.' },
+      ],
+    },
     faq: [
       {
         q: 'Are the rolls really random?',
@@ -381,17 +406,20 @@ export const apps: readonly App[] = [
         { glyph: 'nothing', title: 'Just a camera', body: 'No ads. No accounts. No tracking. Nothing to sign up for.' },
       ],
     },
-    gallery: [
-      { image: camera, device: 'iphone', alt: 'Two frames layered in the viewfinder.' },
-      { image: blends, device: 'iphone', alt: 'Choosing a blend.' },
-      { image: motion, device: 'iphone', alt: 'A Motion picture.' },
-      { image: blackAndWhite, device: 'iphone', alt: 'Color over black and white.' },
-      { image: zoom, device: 'iphone', alt: 'The zoom dial.' },
-      { image: whiteBalance, device: 'iphone', alt: 'White balance presets.' },
-      { image: edit, device: 'iphone', alt: 'The editor.' },
-      { image: picture, device: 'iphone', alt: 'A finished picture, saved to Photos.' },
-      { image: library, device: 'iphone', alt: 'Your pictures.' },
-    ],
+    gallery: {
+      headline: 'Take a closer look.',
+      items: [
+        { image: camera, device: 'iphone', alt: 'Two frames layered in the viewfinder.' },
+        { image: blends, device: 'iphone', alt: 'Choosing a blend.' },
+        { image: motion, device: 'iphone', alt: 'A Motion picture.' },
+        { image: blackAndWhite, device: 'iphone', alt: 'Color over black and white.' },
+        { image: zoom, device: 'iphone', alt: 'The zoom dial.' },
+        { image: whiteBalance, device: 'iphone', alt: 'White balance presets.' },
+        { image: edit, device: 'iphone', alt: 'The editor.' },
+        { image: picture, device: 'iphone', alt: 'A finished picture, saved to Photos.' },
+        { image: library, device: 'iphone', alt: 'Your pictures.' },
+      ],
+    },
     faq: [
       {
         q: 'How do I make a multiple exposure?',

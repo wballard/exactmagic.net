@@ -1,0 +1,204 @@
+[
+  {
+    "name" : "Signature",
+    "styles" : [
+      {
+        "id" : "classic",
+        "name" : "Classic"
+      },
+      {
+        "id" : "lava",
+        "name" : "Lava"
+      },
+      {
+        "id" : "ice",
+        "name" : "Ice"
+      },
+      {
+        "id" : "nebula",
+        "name" : "Nebula"
+      },
+      {
+        "id" : "hologram",
+        "name" : "Hologram"
+      },
+      {
+        "id" : "midnight",
+        "name" : "Midnight"
+      },
+      {
+        "id" : "prism",
+        "name" : "Prism"
+      },
+      {
+        "id" : "circuit",
+        "name" : "Circuit"
+      },
+      {
+        "id" : "marble",
+        "name" : "Marble"
+      },
+      {
+        "id" : "chrome",
+        "name" : "Chrome"
+      },
+      {
+        "id" : "steel",
+        "name" : "Steel"
+      },
+      {
+        "id" : "neon",
+        "name" : "Neon"
+      }
+    ]
+  },
+  {
+    "name" : "Metals",
+    "styles" : [
+      {
+        "id" : "bronze",
+        "name" : "Bronze"
+      },
+      {
+        "id" : "copper",
+        "name" : "Copper"
+      },
+      {
+        "id" : "silver",
+        "name" : "Silver"
+      },
+      {
+        "id" : "gold",
+        "name" : "Gold"
+      },
+      {
+        "id" : "roseGold",
+        "name" : "Rose Gold"
+      },
+      {
+        "id" : "platinum",
+        "name" : "Platinum"
+      }
+    ]
+  },
+  {
+    "name" : "Gemstones",
+    "styles" : [
+      {
+        "id" : "diamond",
+        "name" : "Diamond"
+      },
+      {
+        "id" : "ruby",
+        "name" : "Ruby"
+      },
+      {
+        "id" : "sapphire",
+        "name" : "Sapphire"
+      },
+      {
+        "id" : "emerald",
+        "name" : "Emerald"
+      },
+      {
+        "id" : "amethyst",
+        "name" : "Amethyst"
+      },
+      {
+        "id" : "garnet",
+        "name" : "Garnet"
+      },
+      {
+        "id" : "topaz",
+        "name" : "Topaz"
+      },
+      {
+        "id" : "opal",
+        "name" : "Opal"
+      }
+    ]
+  },
+  {
+    "name" : "Spells",
+    "styles" : [
+      {
+        "id" : "fire",
+        "name" : "Fire"
+      },
+      {
+        "id" : "frost",
+        "name" : "Frost"
+      },
+      {
+        "id" : "lightning",
+        "name" : "Lightning"
+      },
+      {
+        "id" : "acid",
+        "name" : "Acid"
+      },
+      {
+        "id" : "shadow",
+        "name" : "Shadow"
+      },
+      {
+        "id" : "radiance",
+        "name" : "Radiance"
+      }
+    ]
+  },
+  {
+    "name" : "Hardwoods",
+    "styles" : [
+      {
+        "id" : "oak",
+        "name" : "Oak"
+      },
+      {
+        "id" : "walnut",
+        "name" : "Walnut"
+      },
+      {
+        "id" : "cherry",
+        "name" : "Cherry"
+      },
+      {
+        "id" : "maple",
+        "name" : "Maple"
+      },
+      {
+        "id" : "ebony",
+        "name" : "Ebony"
+      },
+      {
+        "id" : "purpleheart",
+        "name" : "Purpleheart"
+      },
+      {
+        "id" : "zebrawood",
+        "name" : "Zebrawood"
+      }
+    ]
+  },
+  {
+    "name" : "Wildwood",
+    "styles" : [
+      {
+        "id" : "amber",
+        "name" : "Amber"
+      },
+      {
+        "id" : "moss",
+        "name" : "Moss"
+      },
+      {
+        "id" : "bone",
+        "name" : "Bone"
+      },
+      {
+        "id" : "riverStone",
+        "name" : "River Stone"
+      }
+    ]
+  }
+]

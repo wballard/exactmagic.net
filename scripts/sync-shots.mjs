@@ -6,6 +6,11 @@
 // its scene, the name after the number, so the app reordering its shot list moves nothing here, and a version that
 // skipped a device leaves that device's shots as the last version made them.
 //
+// Stills only the site shows, never the App Store, come from <device>/website the same way.
+//
+// An app that has styles draws a portrait of each into marketing/<version>/styles, listed in order in styles.json:
+// they're kept small, as src/assets/<slug>/styles/<id>.webp, beside that list.
+//
 // Recordings, marketing/<version>/<device>/video/<name>.mov, are encoded for the web into
 // public/video/<slug>/<device>-<name>.av1.mp4 (small, for current browsers) and .mp4 (H.264, for the rest).
 // Only the recordings src/data/apps.ts names are taken.
@@ -15,9 +20,10 @@
 //   npm run shots -- infinitedice       # just the apps named
 
 import { execFileSync } from 'node:child_process';
-import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, statSync } from 'node:fs';
-import { join, resolve } from 'node:path';
+import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, statSync } from 'node:fs';
+import { basename, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import sharp from 'sharp';
 
 const site = resolve(fileURLToPath(import.meta.url), '../..');
 const catalog = readFileSync(join(site, 'src/data/apps.ts'), 'utf8');
@@ -54,7 +60,24 @@ const lastFrame = (movie, still) =>
 
 class Missing extends Error {}
 
-const sync = (slug, { repo, icon }) => {
+/** Brings an app's styles up to date from the newest version that drew them: every portrait, and the wheel they're on. */
+const syncStyles = async (slug, marketing, versions) => {
+  const version = versions.find((name) => existsSync(join(marketing, name, 'styles/styles.json')));
+  if (!version) return;
+  const drawn = join(marketing, version, 'styles');
+  const kept = join(site, 'src/assets', slug, 'styles');
+  const wheel = JSON.parse(readFileSync(join(drawn, 'styles.json'), 'utf8'));
+  const ids = wheel.flatMap(({ styles }) => styles.map(({ id }) => id));
+  // afresh, so a style the app dropped or renamed leaves no portrait behind
+  rmSync(kept, { recursive: true, force: true });
+  mkdirSync(kept, { recursive: true });
+  await Promise.all(ids.map((id) =>
+    sharp(join(drawn, `${id}.png`)).trim().resize(560, 560, { fit: 'inside' }).webp({ quality: 90 }).toFile(join(kept, `${id}.webp`))));
+  copyFileSync(join(drawn, 'styles.json'), join(kept, 'styles.json'));
+  console.log(`✓ ${slug} ${version}: ${ids.length} styles`);
+};
+
+const sync = async (slug, { repo, icon }) => {
   const assets = join(site, 'src/assets', slug);
   const marketing = join(repo, 'marketing');
   if (!existsSync(marketing)) throw new Missing(`No marketing folder in ${repo}.`);
@@ -68,11 +91,11 @@ const sync = (slug, { repo, icon }) => {
    *  an older capture of the same scene beside the new one, so within a version the latest file wins. */
   const newest = (device, wanted) => {
     for (const version of versions) {
-      const raw = join(marketing, version, device, 'raw');
-      if (!existsSync(raw)) continue;
-      const latest = readdirSync(raw)
-        .filter((f) => f.endsWith('.png') && scene(f) === wanted)
-        .map((f) => join(raw, f))
+      const latest = ['raw', 'website']
+        .map((folder) => join(marketing, version, device, folder))
+        .filter(existsSync)
+        .flatMap((folder) => readdirSync(folder).map((f) => join(folder, f)))
+        .filter((path) => path.endsWith('.png') && scene(basename(path)) === wanted)
         .sort((a, b) => statSync(b).mtimeMs - statSync(a).mtimeMs)[0];
       if (latest) return { path: latest, version };
     }
@@ -125,6 +148,8 @@ const sync = (slug, { repo, icon }) => {
     console.log(`✓ ${slug} ${take.version}: ${name} recording`);
   }
 
+  await syncStyles(slug, marketing, versions);
+
   // Stripped of its timestamps, so an unchanged icon comes out byte for byte the same and git sees no change.
   const temporary = join(assets, 'icon.tmp.png');
   execFileSync('magick', [...icon(repo), '-strip', '-define', 'png:exclude-chunks=date,time', temporary]);
@@ -147,7 +172,7 @@ let failed = false;
 for (const [slug, source] of Object.entries(sources)) {
   if (named.length && !named.includes(slug)) continue;
   try {
-    sync(slug, source);
+    await sync(slug, source);
   } catch (error) {
     if (!(error instanceof Missing)) throw error;
     console.error(`✗ ${error.message}`);
