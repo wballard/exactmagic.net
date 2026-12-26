@@ -9,7 +9,8 @@
 // Stills only the site shows, never the App Store, come from <device>/website the same way.
 //
 // An app that has styles draws a portrait of each into marketing/<version>/styles, listed in order in styles.json:
-// they're kept small, as src/assets/<slug>/styles/<id>.webp, beside that list.
+// they're kept small, as src/assets/<slug>/styles/<id>.webp, beside that list. A whole set in each style, iphone/website's
+// set-<id>.png, is kept the same way as src/assets/<slug>/sets/<id>.webp.
 //
 // Recordings, marketing/<version>/<device>/video/<name>.mov, are encoded for the web into
 // public/video/<slug>/<device>-<name>.av1.mp4 (small, for current browsers) and .mp4 (H.264, for the rest).
@@ -74,6 +75,17 @@ const syncStyles = async (slug, marketing, versions) => {
   await Promise.all(ids.map((id) =>
     sharp(join(drawn, `${id}.png`)).trim().resize(560, 560, { fit: 'inside' }).webp({ quality: 90 }).toFile(join(kept, `${id}.webp`))));
   copyFileSync(join(drawn, 'styles.json'), join(kept, 'styles.json'));
+
+  const taken = join(marketing, version, 'iphone/website');
+  const rolled = existsSync(taken) ? readdirSync(taken).filter((file) => /^\d+-set-\w+\.png$/.test(file)) : [];
+  if (rolled.length) {
+    const sets = join(site, 'src/assets', slug, 'sets');
+    rmSync(sets, { recursive: true, force: true });
+    mkdirSync(sets, { recursive: true });
+    await Promise.all(rolled.map((file) =>
+      sharp(join(taken, file)).resize({ width: 900 }).webp({ quality: 88 }).toFile(join(sets, `${file.match(/-set-(\w+)\.png$/)[1]}.webp`))));
+    console.log(`✓ ${slug} ${version}: ${rolled.length} full sets`);
+  }
   console.log(`✓ ${slug} ${version}: ${ids.length} styles`);
 };
 

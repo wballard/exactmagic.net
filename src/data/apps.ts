@@ -1,6 +1,6 @@
 import type { ImageMetadata } from 'astro';
 
-import { styleGroups, type StyleGroup } from './styles';
+import { styleGroups, styleSets, type StyleGroup } from './styles';
 
 import icon from '../assets/infinitedice/icon.png';
 import natural20 from '../assets/infinitedice/iphone/01-natural-20.png';
@@ -10,16 +10,6 @@ import precious from '../assets/infinitedice/iphone/03-precious.png';
 import tray from '../assets/infinitedice/iphone/06-tray.png';
 import turntable from '../assets/infinitedice/iphone/09-turntable.png';
 import fate from '../assets/infinitedice/iphone/13-fate.png';
-import rubySet from '../assets/infinitedice/iphone/01-set-ruby.png';
-import silverSet from '../assets/infinitedice/iphone/02-set-silver.png';
-import walnutSet from '../assets/infinitedice/iphone/03-set-walnut.png';
-import lightningSet from '../assets/infinitedice/iphone/04-set-lightning.png';
-import mossSet from '../assets/infinitedice/iphone/05-set-moss.png';
-import amethystSet from '../assets/infinitedice/iphone/06-set-amethyst.png';
-import bronzeSet from '../assets/infinitedice/iphone/07-set-bronze.png';
-import cherrySet from '../assets/infinitedice/iphone/08-set-cherry.png';
-import shadowSet from '../assets/infinitedice/iphone/09-set-shadow.png';
-import riverStoneSet from '../assets/infinitedice/iphone/10-set-riverStone.png';
 import mayasTable from '../assets/infinitedice/ipad/game-night.png';
 import ipadTogether from '../assets/infinitedice/ipad/14-together.png';
 import macRoll from '../assets/infinitedice/mac/roll.png';
@@ -109,7 +99,7 @@ export interface App {
   /** The app on its other devices. Left out for an app on one device. */
   everywhere?: Section<Place>;
   /** A row of screens to swipe through. */
-  gallery: Section<Shot>;
+  gallery: Section<Shot & { caption?: string }>;
   faq: readonly Question[];
 }
 
@@ -202,7 +192,7 @@ export const apps: readonly App[] = [
     styles: {
       eyebrow: 'Dice that shine',
       title: `${diceStyles.flatMap(({ styles }) => styles).length} styles. Pick a favorite.`,
-      body: 'Metals that catch the light. Gemstones you can see into. Spells that smolder and swirl. Hardwood grain, amber, moss and bone. Hold any die, pick a style, and it’s yours.',
+      body: 'Metals that catch the light. Gemstones you can see into. Spells that smolder and swirl. Hardwood grain, amber, moss and bone. Hold any die and turn through them all.',
       groups: diceStyles,
     },
     features: [
@@ -279,18 +269,7 @@ export const apps: readonly App[] = [
     },
     gallery: {
       headline: 'Every style is a full set.',
-      items: [
-        { image: rubySet, device: 'iphone', alt: 'A full set in ruby, rolled and totalled.' },
-        { image: silverSet, device: 'iphone', alt: 'A full set in silver, rolled and totalled.' },
-        { image: walnutSet, device: 'iphone', alt: 'A full set in walnut, rolled and totalled.' },
-        { image: lightningSet, device: 'iphone', alt: 'A full set in lightning, rolled and totalled.' },
-        { image: mossSet, device: 'iphone', alt: 'A full set in moss, rolled and totalled.' },
-        { image: amethystSet, device: 'iphone', alt: 'A full set in amethyst, rolled and totalled.' },
-        { image: bronzeSet, device: 'iphone', alt: 'A full set in bronze, rolled and totalled.' },
-        { image: cherrySet, device: 'iphone', alt: 'A full set in cherry, rolled and totalled.' },
-        { image: shadowSet, device: 'iphone', alt: 'A full set in shadow, rolled and totalled.' },
-        { image: riverStoneSet, device: 'iphone', alt: 'A full set in river stone, rolled and totalled.' },
-      ],
+      items: styleSets('infinitedice'),
     },
     faq: [
       {

@@ -15,6 +15,7 @@ type Wheel = { name: string; styles: { id: string; name: string }[] }[];
 
 // The app writes its own wheel, and `npm run shots` brings it here with a portrait of every style on it.
 const wheels = import.meta.glob<Wheel>('../assets/*/styles/styles.json', { eager: true, import: 'default' });
+const sets = import.meta.glob<ImageMetadata>('../assets/*/sets/*.webp', { eager: true, import: 'default' });
 const portraits = import.meta.glob<ImageMetadata>('../assets/*/styles/*.webp', { eager: true, import: 'default' });
 
 /** An app's styles, grouped, named and ordered as the app itself has them. */
@@ -29,3 +30,13 @@ export const styleGroups = (slug: string): readonly StyleGroup[] => {
     }),
   }));
 };
+
+/** A whole set of dice in every style, rolled in the app, in the wheel's order. */
+export const styleSets = (slug: string) =>
+  wheels[`../assets/${slug}/styles/styles.json`].flatMap((group) =>
+    group.styles.map(({ id, name }) => {
+      const image = sets[`../assets/${slug}/sets/${id}.webp`];
+      if (!image) throw new Error(`No picture of a full set in ${name}: run npm run shots.`);
+      return { image, device: 'iphone' as const, alt: `A full set of dice in ${name}, rolled and totalled.`, caption: name };
+    }),
+  );

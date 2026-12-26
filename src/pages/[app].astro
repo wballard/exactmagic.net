@@ -166,6 +166,7 @@ const preview = await getImage({ src: app.icon, width: 512, height: 512, format:
           gallery.items.map((shot) => (
             <li>
               <Device shot={shot} sizes="260px" />
+              {shot.caption && <p class="caption center">{shot.caption}</p>}
             </li>
           ))
         }
