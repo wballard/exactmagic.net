@@ -24,6 +24,7 @@ import library from '../assets/multiple-exposure/iphone/05-library.png';
 import picture from '../assets/multiple-exposure/iphone/06-picture.png';
 import edit from '../assets/multiple-exposure/iphone/07-edit.png';
 import zoom from '../assets/multiple-exposure/iphone/08-zoom.png';
+import blackAndWhite from '../assets/multiple-exposure/iphone/09-black-and-white.png';
 
 export type Device = 'iphone' | 'ipad' | 'mac' | 'tv' | 'watch';
 
@@ -329,6 +330,12 @@ export const apps: readonly App[] = [
         shot: sweeping,
       },
       {
+        eyebrow: 'Black and white',
+        title: 'Color over black and white.',
+        body: 'Tap once and the next frame is black and white. Tap again and lay color over it. The color is always kept, so you can change your mind later.',
+        shot: { image: blackAndWhite, device: 'iphone', alt: 'A color frame layered over a black and white one.' },
+      },
+      {
         eyebrow: 'Zoom',
         title: 'Every lens. Everywhere between.',
         body: 'Pinch anywhere in the viewfinder, or slide along the lens buttons for a zoom dial. Tap a lens to glide to it. Every frame can have its own zoom.',
@@ -343,7 +350,7 @@ export const apps: readonly App[] = [
       {
         eyebrow: 'Edit',
         title: 'Change your mind any time.',
-        body: 'Your frames are never flattened. Reorder them, swap a blend, or turn one down, days later. Undo steps back through all of it.',
+        body: 'Your frames are never flattened. Reorder them, swap a blend, turn one down or make it black and white, days later. Undo steps back through all of it.',
         shot: { image: edit, device: 'iphone', alt: 'Three frames and their blends in the editor.' },
       },
     ],
@@ -378,6 +385,7 @@ export const apps: readonly App[] = [
       { image: camera, device: 'iphone', alt: 'Two frames layered in the viewfinder.' },
       { image: blends, device: 'iphone', alt: 'Choosing a blend.' },
       { image: motion, device: 'iphone', alt: 'A Motion picture.' },
+      { image: blackAndWhite, device: 'iphone', alt: 'Color over black and white.' },
       { image: zoom, device: 'iphone', alt: 'The zoom dial.' },
       { image: whiteBalance, device: 'iphone', alt: 'White balance presets.' },
       { image: edit, device: 'iphone', alt: 'The editor.' },
@@ -396,6 +404,10 @@ export const apps: readonly App[] = [
       {
         q: 'Can I mix still frames and Motion?',
         a: 'Yes. Any picture can have both, up to ten frames in all.',
+      },
+      {
+        q: 'Can I shoot in black and white?',
+        a: 'Yes, one frame at a time. Tap the half-filled circle in the corner of the viewfinder, and the next frames are black and white until you tap it again. To change a frame later, open the picture, tap Edit, then Adjust, and choose the frame. In a black and white frame, Warmth makes reds and skies lighter or darker, like a filter on film.',
       },
       {
         q: 'Can I zoom between lenses?',
