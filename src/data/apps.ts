@@ -10,7 +10,7 @@ import coin from '../assets/infinitedice/iphone/12-coin.png';
 import fate from '../assets/infinitedice/iphone/13-fate.png';
 import percentile from '../assets/infinitedice/iphone/14-percentile.png';
 import ipadTogether from '../assets/infinitedice/ipad/14-together.png';
-import macDesktop from '../assets/infinitedice/mac/04-desktop.png';
+import macRoll from '../assets/infinitedice/mac/roll.png';
 import tvTable from '../assets/infinitedice/tv/06-tv-table.png';
 import watchHandful from '../assets/infinitedice/watch/03-watch-handful.png';
 import exposureIcon from '../assets/multiple-exposure/icon.png';
@@ -78,9 +78,11 @@ export interface App {
   /** Two colors drawn from the icon, for the headline and the glow behind the hero. */
   palette: readonly [string, string];
   hero: readonly Shot[];
+  /** The one thing to see first, shown as wide as the page right below the hero. */
+  showcase?: Feature;
   features: readonly Feature[];
   tiles: Section<Tile>;
-  /** The app on its other devices, led by the Mac. Left out for an app on one device. */
+  /** The app on its other devices. Left out for an app on one device. */
   everywhere?: Section<Place>;
   gallery: readonly Shot[];
   faq: readonly Question[];
@@ -133,6 +135,17 @@ export const apps: readonly App[] = [
       },
       { image: precious, device: 'iphone', alt: 'Gold, platinum and diamond dice, totalled at the top of the table.' },
     ],
+    showcase: {
+      eyebrow: 'On the Mac',
+      title: 'Roll right over your work.',
+      body: 'Press a hot key in any app and dice tumble across your screen, then line up under the result. Or let them play on the desktop, behind your windows.',
+      shot: {
+        image: macRoll,
+        device: 'mac',
+        alt: 'Eight dice lined up over a window on the Mac, under a natural 20.',
+        video: 'infinitedice/mac-roll',
+      },
+    },
     features: [
       {
         eyebrow: 'Real physics',
@@ -179,7 +192,7 @@ export const apps: readonly App[] = [
         {
           glyph: 'shareplay',
           title: 'Play together',
-          body: 'Roll over FaceTime with SharePlay, or with devices nearby. Everyone sees the same dice.',
+          body: 'Roll over FaceTime with SharePlay, or with devices nearby. Bring your own dice and watch everyone else’s tumble.',
         },
         { glyph: 'nothing', title: 'Just dice', body: 'No ads. No accounts. No tracking. Nothing to sign up for.' },
       ],
@@ -187,13 +200,6 @@ export const apps: readonly App[] = [
     everywhere: {
       headline: 'Every screen at your table.',
       items: [
-        {
-          image: macDesktop,
-          device: 'mac',
-          alt: 'Dice tumbling across a Mac desktop.',
-          title: 'Mac',
-          body: 'Dice tumble right over your screen, or behind your windows on the desktop, with a hot key to roll from any app.',
-        },
         {
           image: tvTable,
           device: 'tv',
@@ -243,7 +249,7 @@ export const apps: readonly App[] = [
       },
       {
         q: 'How do I roll with friends?',
-        a: 'Start a FaceTime call and open InfiniteDice to roll together with SharePlay, or play with devices nearby. Everyone sees the same dice and who rolled what.',
+        a: 'Start a FaceTime call and open InfiniteDice to roll together with SharePlay, or play with devices nearby. Everyone rolls their own dice, and you see your friends’ in their own styles and who rolled what.',
       },
       {
         q: 'How do I use it with Siri?',

@@ -8,6 +8,7 @@
 //
 // Recordings, marketing/<version>/<device>/video/<name>.mov, are encoded for the web into
 // public/video/<slug>/<device>-<name>.av1.mp4 (small, for current browsers) and .mp4 (H.264, for the rest).
+// A still kept as src/assets/<slug>/<device>/<name>.png, with no scene of that name, is the recording's own last frame.
 //
 //   npm run shots                       # every app, from the sibling checkouts below
 //   npm run shots -- infinitedice       # just the apps named
@@ -44,6 +45,11 @@ const encodings = [
 const dirs = (path) => readdirSync(path).filter((name) => statSync(join(path, name)).isDirectory());
 const scene = (file) => file.replace(/^\d+-/, '');
 
+/** Writes the frame a recording ends on: each of the last quarter second's over the one before. */
+const lastFrame = (movie, still) =>
+  execFileSync('ffmpeg', ['-v', 'error', '-y', '-sseof', '-0.25', '-i', movie, '-update', '1',
+    '-map_metadata', '-1', '-fflags', '+bitexact', still]);
+
 class Missing extends Error {}
 
 const sync = (slug, { repo, icon }) => {
@@ -70,25 +76,7 @@ const sync = (slug, { repo, icon }) => {
     }
   };
 
-  const from = new Map();
-  const missing = [];
-  for (const device of dirs(assets)) {
-    for (const kept of readdirSync(join(assets, device)).filter((f) => f.endsWith('.png'))) {
-      const found = newest(device, scene(kept));
-      if (!found) {
-        missing.push(`${device}/${kept}`);
-        continue;
-      }
-      copyFileSync(found.path, join(assets, device, kept));
-      from.set(found.version, [...(from.get(found.version) ?? []), `${device}/${scene(kept)}`]);
-    }
-  }
-  for (const [version, shots] of from) {
-    console.log(`✓ ${slug} ${version}: ${shots.length} shots${version === versions[0] ? '' : ` (${shots.join(', ')})`}`);
-  }
-
-  // Recordings: the newest take of each, encoded twice, and only when it's newer than what's already here.
-  const movies = join(site, 'public/video', slug);
+  /** The newest take of each recording, by the name the site gives it. */
   const takes = new Map();
   for (const version of [...versions].reverse()) {
     for (const device of dirs(join(marketing, version))) {
@@ -99,6 +87,29 @@ const sync = (slug, { repo, icon }) => {
       }
     }
   }
+
+  const from = new Map();
+  const missing = [];
+  for (const device of dirs(assets)) {
+    for (const kept of readdirSync(join(assets, device)).filter((f) => f.endsWith('.png'))) {
+      const still = join(assets, device, kept);
+      const shot = newest(device, scene(kept));
+      const found = shot ?? takes.get(`${device}-${kept.replace(/\.png$/, '')}`);
+      if (!found) {
+        missing.push(`${device}/${kept}`);
+        continue;
+      }
+      if (shot) copyFileSync(shot.path, still);
+      else lastFrame(found.path, still);
+      from.set(found.version, [...(from.get(found.version) ?? []), `${device}/${scene(kept)}`]);
+    }
+  }
+  for (const [version, shots] of from) {
+    console.log(`✓ ${slug} ${version}: ${shots.length} shots${version === versions[0] ? '' : ` (${shots.join(', ')})`}`);
+  }
+
+  // Recordings: each encoded twice, and only when it's newer than what's already here.
+  const movies = join(site, 'public/video', slug);
   for (const [name, take] of takes) {
     mkdirSync(movies, { recursive: true });
     const width = take.device === 'iphone' || take.device === 'watch' ? 720 : 1440;
