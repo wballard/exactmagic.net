@@ -192,7 +192,7 @@ export const apps: readonly App[] = [
     styles: {
       eyebrow: 'Dice that shine',
       title: `${diceStyles.flatMap(({ styles }) => styles).length} styles. Pick a favorite.`,
-      body: 'Metals that catch the light. Gemstones you can see into. Spells that smolder and swirl. Hardwood grain, amber, moss and bone. Hold any die and turn through them all.',
+      body: 'Metals that catch the light. Gemstones you can see into. Spells that smolder and swirl. Hardwood grain, amber, moss and bone. Every Signature style is free. The rest come with Premium Dice, $9.99 a year in the US after a free week.',
       groups: diceStyles,
     },
     features: [
@@ -237,7 +237,7 @@ export const apps: readonly App[] = [
           title: 'Messages',
           body: 'Roll right in a conversation on iPhone or iPad, and everyone watches the dice land in the bubble.',
         },
-        { glyph: 'nothing', title: 'Just dice', body: 'No ads. No accounts. No tracking. Nothing to sign up for.' },
+        { glyph: 'nothing', title: 'Just dice', body: 'No ads. No accounts. No tracking. Free to play, with premium styles if you want them.' },
       ],
     },
     everywhere: {
@@ -295,6 +295,14 @@ export const apps: readonly App[] = [
       {
         q: 'Can I roll on the Mac without the app in the way?',
         a: 'Yes. The dice can play right over your screen, or down on the desktop behind your windows, and a hot key rolls from any app.',
+      },
+      {
+        q: 'What does it cost?',
+        a: 'InfiniteDice is free: every die, every Signature style, and playing together. Premium Dice adds every other style, and each new one as it arrives, on all your devices. It’s $9.99 a year in the US, after a free week. With Family Sharing, one subscription covers your family. Apple handles the subscription, and you can cancel at any time in Settings: tap your name, then Subscriptions. Cancel at least a day before the free week ends and you pay nothing.',
+      },
+      {
+        q: 'What happens to my dice if my subscription ends?',
+        a: 'You keep every die, and can go on rolling. Dice in a premium style wear a free one instead. Subscribe again and each gets its own look back.',
       },
     ],
   },

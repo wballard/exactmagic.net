@@ -8,6 +8,8 @@ export interface Style {
 
 export interface StyleGroup {
   name: string;
+  /** Whether these styles come with the app's subscription. */
+  premium: boolean;
   styles: readonly Style[];
 }
 
@@ -18,11 +20,15 @@ const wheels = import.meta.glob<Wheel>('../assets/*/styles/styles.json', { eager
 const sets = import.meta.glob<ImageMetadata>('../assets/*/sets/*.webp', { eager: true, import: 'default' });
 const portraits = import.meta.glob<ImageMetadata>('../assets/*/styles/*.webp', { eager: true, import: 'default' });
 
+/** The one group that's free, by the app's own rule: every other, now and later, is premium. */
+const free = 'Signature';
+
 /** An app's styles, grouped, named and ordered as the app itself has them. */
 export const styleGroups = (slug: string): readonly StyleGroup[] => {
   const folder = `../assets/${slug}/styles`;
   return wheels[`${folder}/styles.json`].map((group) => ({
     name: group.name,
+    premium: group.name !== free,
     styles: group.styles.map(({ id, name }) => {
       const image = portraits[`${folder}/${id}.webp`];
       if (!image) throw new Error(`No portrait of ${name} in ${folder}: run npm run shots.`);
