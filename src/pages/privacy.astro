@@ -3,7 +3,7 @@ import { appNames } from '../data/apps';
 import { site } from '../data/site';
 import Base from '../layouts/Base.astro';
 
-const updated = 'December 24, 2026';
+const updated = 'December 27, 2026';
 ---
 
 <Base title="Privacy Policy" description={`${site.name} collects no data. No accounts, no analytics, no ads, no servers.`}>
@@ -14,7 +14,7 @@ const updated = 'December 24, 2026';
     </div>
 
     <ul class="wrap promises" data-reveal style="--delay: 0.14s">
-      <li><strong>No data collected</strong><span>Nothing you do in our apps is sent to us.</span></li>
+      <li><strong>No data collected</strong><span>Nothing you do in our App Store apps is sent to us.</span></li>
       <li><strong>No accounts</strong><span>There’s nothing to sign up for.</span></li>
       <li><strong>No tracking</strong><span>No analytics, no ads, no third-party code.</span></li>
       <li><strong>No servers</strong><span>We don’t run any. There’s nowhere for data to go.</span></li>
@@ -29,7 +29,8 @@ const updated = 'December 24, 2026';
       <p>
         <strong>Nothing.</strong> {site.name} doesn’t collect, store, sell or share any personal information.
         Our apps, {appNames}, have no accounts, no analytics, no advertising and no third-party tracking. We don’t operate any servers
-        that our apps talk to, so there is no copy of your information anywhere we can see it.
+        that our apps talk to, so there is no copy of your information anywhere we can see it. The one exception is for
+        people who test an app before it’s released, described under <a href="#testflight">Testing with TestFlight</a>.
       </p>
 
       <h2>What stays on your device</h2>
@@ -43,6 +44,14 @@ const updated = 'December 24, 2026';
       <p>
         When you use Siri or Shortcuts with our apps, the request is handled by Apple on your device or under Apple’s
         privacy terms. We receive nothing.
+      </p>
+
+      <h2>Subscriptions</h2>
+      <p>
+        Apple handles every subscription and payment, under
+        <a href="https://www.apple.com/legal/privacy/">Apple’s Privacy Policy</a>. We never see your name, your Apple
+        Account or your card. Your device tells the app whether you’re subscribed, and Apple sends us sales totals that
+        don’t say who bought anything.
       </p>
 
       <h2>InfiniteDice</h2>
@@ -76,6 +85,16 @@ const updated = 'December 24, 2026';
         A finished picture records the date and how it was taken, such as the lens, exposure time, ISO and aperture, and
         never your location. If you save a picture’s separate frames to Photos, each is copied exactly as it was, so a
         frame you added from your library keeps whatever its original file held.
+      </p>
+
+      <h2 id="testflight">Testing with TestFlight</h2>
+      <p>
+        Apps from the App Store never do this. When you test Multiple Exposure through TestFlight and try to subscribe or
+        restore a subscription, the app sends us a report of how it went, through Apple’s iCloud, so we can fix what goes
+        wrong. It holds the app’s version, your device’s model and system version, your App Store country, the dates and
+        state of your test subscription, and the App Store’s own log of the attempt. It leaves out your name, and email
+        addresses and long numbers are removed before it’s sent. iCloud marks each
+        report with a random-looking ID for the account that sent it, which doesn’t tell us who you are.
       </p>
 
       <h2>Crash reports</h2>
