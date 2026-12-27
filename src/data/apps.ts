@@ -382,7 +382,7 @@ export const apps: readonly App[] = [
           title: 'At home on iPhone Duo',
           body: 'Closed, open or half-folded on a table, the controls go where your hands are.',
         },
-        { glyph: 'nothing', title: 'Just a camera', body: 'No ads. No accounts. No tracking. Nothing to sign up for.' },
+        { glyph: 'nothing', title: 'Just a camera', body: 'No ads. No accounts. No tracking. Free for a month, then one yearly subscription.' },
       ],
     },
     gallery: {
@@ -427,6 +427,14 @@ export const apps: readonly App[] = [
       {
         q: 'Where are my pictures?',
         a: 'In the app, and in Photos, in an album called Multiple Exposure. If you don’t give full access to Photos, they’re kept in the app, and added to your library if you allow that.',
+      },
+      {
+        q: 'What does it cost?',
+        a: 'The first month is free, with everything in the app. After that it’s $19.99 a year in the US, and about the same elsewhere. With Family Sharing, one subscription covers up to five more people in your family. Apple handles the subscription, and you can cancel at any time in Settings: tap your name, then Subscriptions. Cancel at least a day before the free month ends and you pay nothing.',
+      },
+      {
+        q: 'What happens if my subscription ends?',
+        a: 'The app asks you to subscribe again before you can use it. Your pictures and their frames are kept on your iPhone until you do, as long as you don’t delete the app, and pictures already saved to Photos stay there.',
       },
       {
         q: 'Which iPhones does it work on?',
