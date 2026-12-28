@@ -13,5 +13,5 @@ npm run mark      # redraw Exact Magic's mark: the favicon, Home Screen icon and
 ```
 
 Every app is one entry in [`src/data/apps.ts`](src/data/apps.ts): its copy, screenshots, FAQ and App Store id. Set
-`available: true` when it ships. The `release` skill in `.claude/skills` brings the site up to date with an app's
-latest release.
+`available: true` when it ships. The shared `release` skill (`~/.claude/skills/release/marketing.md`) brings the
+site up to date with an app's latest release.

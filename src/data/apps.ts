@@ -19,6 +19,7 @@ import exposureIcon from '../assets/multiple-exposure/icon.png';
 import camera from '../assets/multiple-exposure/iphone/01-camera.png';
 import blends from '../assets/multiple-exposure/iphone/02-blends.png';
 import whiteBalance from '../assets/multiple-exposure/iphone/03-white-balance.png';
+import burst from '../assets/multiple-exposure/iphone/10-burst.png';
 import motion from '../assets/multiple-exposure/iphone/04-motion.png';
 import library from '../assets/multiple-exposure/iphone/05-library.png';
 import picture from '../assets/multiple-exposure/iphone/06-picture.png';
@@ -148,7 +149,7 @@ export const apps: readonly App[] = [
       {
         image: handful,
         device: 'iphone',
-        alt: 'A handful of purple dice, totalled at the top of the table.',
+        alt: 'Eight dice in eight Signature styles, with their total.',
         video: 'infinitedice/iphone-roll',
       },
       { image: precious, device: 'iphone', alt: 'Gold, platinum and diamond dice, totalled at the top of the table.' },
@@ -218,7 +219,7 @@ export const apps: readonly App[] = [
         eyebrow: 'Make it yours',
         title: 'Hold a die. Change anything.',
         body: 'Your designs wait in a tray at the edge of the table, each a shortcut to its usual roll: 3d6 for a fireball, a d20 for everything else. Hold any die and it rises onto a turntable, where you change its shape, its style and how many to roll.',
-        shot: { image: turntable, device: 'iphone', alt: 'A lava d6 spinning on the turntable.' },
+        shot: { image: turntable, device: 'iphone', alt: 'A lava d8 spinning on the turntable.' },
       },
     ],
     tiles: {
@@ -253,7 +254,7 @@ export const apps: readonly App[] = [
         {
           image: watchHandful,
           device: 'watch',
-          alt: 'A d20 roll on Apple Watch.',
+          alt: 'Three d20s rolled on Apple Watch, with their total.',
           title: 'Apple Watch',
           body: 'Roll from your wrist, and turn the Digital Crown to change your dice.',
         },
@@ -311,7 +312,7 @@ export const apps: readonly App[] = [
     name: 'Multiple Exposure',
     subtitle: 'Many moments. One picture.',
     summary:
-      'Layer up to ten frames into one picture, right in the camera, and watch it build as you shoot. Or move your iPhone while the shutter is open, and paint with the light.',
+      'Layer 20 frames or more into one picture, right in the camera, and watch it build as you shoot. Hold the shutter for a burst, or move your iPhone and paint with the light.',
     icon: exposureIcon,
     appStoreId: '6851671546',
     available: false,
@@ -326,8 +327,14 @@ export const apps: readonly App[] = [
       {
         eyebrow: 'Multiple',
         title: 'See it before you take it.',
-        body: 'Every frame you take stays in the viewfinder, blended with what the camera sees now. Line up the next one, press the shutter and watch the picture grow, up to ten frames deep.',
+        body: 'Every frame you take stays in the viewfinder, blended with what the camera sees now. Line up the next one, press the shutter and watch the picture grow, 20 frames deep or more.',
         shot: layering,
+      },
+      {
+        eyebrow: 'Burst',
+        title: 'Hold on. Catch it all.',
+        body: 'Hold the shutter and frame lands on frame until you let go, so a dancer, a wave or a passing train becomes one picture. Turn the camera over to set how fast.',
+        shot: { image: burst, device: 'iphone', alt: 'A burst of frames layered into one picture.' },
       },
       {
         eyebrow: 'Blend',
@@ -398,6 +405,7 @@ export const apps: readonly App[] = [
       items: [
         { image: camera, device: 'iphone', alt: 'Two frames layered in the viewfinder.' },
         { image: blends, device: 'iphone', alt: 'Choosing a blend.' },
+        { image: burst, device: 'iphone', alt: 'A burst in one picture.' },
         { image: motion, device: 'iphone', alt: 'A Motion picture.' },
         { image: blackAndWhite, device: 'iphone', alt: 'Color over black and white.' },
         { image: zoom, device: 'iphone', alt: 'The zoom dial.' },
@@ -413,12 +421,20 @@ export const apps: readonly App[] = [
         a: 'Take a picture, then another. Each one joins the last in the viewfinder. Tap Blend to change how they mix, Undo to take one back, and Done when you like it.',
       },
       {
+        q: 'How many frames can a picture have?',
+        a: '20, 30 or 40, depending on your iPhone’s memory. The camera shows how many you’ve taken and how many there’s room for.',
+      },
+      {
+        q: 'How do I take a burst?',
+        a: 'Choose Burst, then hold the shutter or a volume button. Frames join the picture until you let go or it’s full. To set how fast, tap the gear at the top: the camera turns over, and Burst Speed is on the back.',
+      },
+      {
         q: 'What is Motion for?',
         a: 'It’s for intentional camera movement: moving the camera while the shutter is open, to blur a scene into shapes and color. Choose how long, press the shutter and sweep. Press again to stop early.',
       },
       {
         q: 'Can I mix still frames and Motion?',
-        a: 'Yes. Any picture can have both, up to ten frames in all.',
+        a: 'Yes. Any picture can have both, and a burst as well.',
       },
       {
         q: 'Can I shoot in black and white?',
